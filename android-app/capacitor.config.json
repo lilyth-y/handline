@@ -1,0 +1,28 @@
+{
+  "appId": "kr.mboxsol.hoadosa",
+  "appName": "Hoa the Fox Sage",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "hoadosa.com"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0d1236",
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#0d1236",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0d1236"
+    }
+  }
+}

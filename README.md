@@ -10,6 +10,7 @@ Training and evaluation details are filled in at the end of training (see bottom
 - `weights/`: best.pt, last.pt, periodic epochN.pt, best.onnx (Git LFS)
 - `samples/`: label previews and prediction overlays
 - `data/`: datasets (git-ignored, never pushed)
+- `android-app/`: Capacitor Android shell for Google Play (see `android-app/README.md`)
 
 ## Data
 - PLSU palm-line masks (arXiv 2102.12127, built from 11K Hands): 1,039 white-background palm photos, each with ONE binary mask of the principal lines.

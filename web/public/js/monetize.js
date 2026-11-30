@@ -242,6 +242,9 @@ function mountDonate() {
 }
 
 export function mountMonetize(result) {
+  // ANDROID-SHELL: AdSense/AdFit are not allowed in a Play Store WebView, and
+  // this official app ships with no ads. Affiliate/donate slots stay hidden too.
+  if (typeof window !== 'undefined' && window.HOA_ANDROID_APP) return;
   mountDonate();
   mountAdSlot();
   mountCoupang(result);

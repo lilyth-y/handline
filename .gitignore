@@ -10,3 +10,18 @@ logs_build.txt
 *.key
 # exploratory relabel pilots (kept locally; final hybrid pilot is samples/relabel_pilot/)
 samples/relabel_pilot_*/
+
+# Android app (Capacitor). Source under android-app/ is tracked; build output is not.
+android-app/www/
+android-app/node_modules/
+android-app/android/.gradle/
+android-app/android/build/
+android-app/android/app/build/
+android-app/android/app/src/main/assets/public/
+android-app/android/local.properties
+android-app/android/captures/
+android-app/android/.idea/
+android-app/android/*.iml
+android-app/android/app/*.iml
+*.jks
+*.keystore

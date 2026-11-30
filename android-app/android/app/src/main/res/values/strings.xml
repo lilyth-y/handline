@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hoa the Fox Sage</string>
+    <string name="title_activity_main">Hoa the Fox Sage</string>
+    <string name="package_name" translatable="false">kr.mboxsol.hoadosa</string>
+    <string name="custom_url_scheme" translatable="false">kr.mboxsol.hoadosa</string>
+</resources>
