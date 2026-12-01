@@ -4,7 +4,7 @@
 // 문구: public/js/i18n/<lang>.js (앱+공용 사전), i18n/content.<lang>.mjs (가이드·도감·소개·약관 본문).
 // 공유 랜딩(/s/…)과 OG 이미지는 tools/gen_share_og.mjs.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-import { LANGS, LANG_IDS, ORIGIN, pathFor } from '../public/js/i18n/langs.js';
+import { LANGS, LANG_IDS, ORIGIN, pathFor, langsFor } from '../public/js/i18n/langs.js';
 import { makeT } from '../public/js/i18n/core.js';
 import { RULES } from '../public/js/rules.js';
 import { TYPE_EMOJI } from '../public/js/copy.js';
@@ -13,6 +13,9 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const CHECK = process.argv.includes('--check');
 const LASTMOD = '2026-11-19';
+const LASTMOD_NEW = '2026-12-02';   // 본문을 보강한 페이지(ko/en)
+const EXTRA_LANGS = ['ko', 'en'];   // i18n/extra.<lang>.mjs (애드센스 재심사용 보강 콘텐츠). ja/zh-tw 는 기존 그대로
+
 const TYPE_IDS = RULES.types.map((x) => x.id);
 const GUIDE_LINES = [['life', '🌿', 'life'], ['head', '⭐', 'head'], ['heart', '💕', 'heart'], ['fate', '🏆', 'fate']];
 
@@ -20,15 +23,16 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const escText = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 const GEN = (process.env.GEN_LANGS || LANG_IDS.join(',')).split(',');  // 개발용: GEN_LANGS=ko 처럼 일부만
-const DICTS = {}, CONTENT = {}, T = {};
+const DICTS = {}, CONTENT = {}, T = {}, EXTRA = {};
 for (const l of GEN) {
   DICTS[l] = (await import(`../public/js/i18n/${l}.js`)).default;
   CONTENT[l] = (await import(`../i18n/content.${l}.mjs`)).default;
+  if (EXTRA_LANGS.includes(l)) EXTRA[l] = (await import(`../i18n/extra.${l}.mjs`)).default;
   T[l] = makeT(DICTS[l], (k) => { throw new Error(`missing i18n key ${k} (${l})`); });
 }
 
 /** 본문 HTML 안의 사이트 내부 링크(/guide/ …, /#privacy)에 언어 접두어를 붙인다. 루트(/)·lang-menu 링크는 건드리지 않는다. */
-const PAGE_HREF = /href="(\/(?:(?:guide|foxes|about|privacy|terms)(?:\/[^"]*)?|#[^"]+))"/g;
+const PAGE_HREF = /href="(\/(?:(?:guide|foxes|about|faq|privacy|terms)(?:\/[^"]*)?|#[^"]+))"/g;
 const localize = (html, lang) => (lang === 'ko' ? html : html.replace(PAGE_HREF, (m, p) => `href="${pathFor(lang, p)}"`));
 
 const jsonLdTag = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -69,11 +73,14 @@ function privacyFaqLd(lang) {
     })),
   };
 }
+function faqLd(items) {
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: stripHtml(q), acceptedAnswer: { '@type': 'Answer', text: stripHtml(a) } })) };
+}
 const stripHtml = (s) => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // ---------- 공통 조각 ----------
 function langSwitch(lang, page, cls = '') {
-  const items = LANG_IDS.map((l) => {
+  const items = langsFor(page).map((l) => {
     const cur = l === lang;
     return `<li><a href="${pathFor(l, page)}" lang="${LANGS[l].html}" hreflang="${LANGS[l].hreflang[0]}" data-lang="${l}"${cur ? ' aria-current="true"' : ''}>${LANGS[l].label}</a></li>`;
   }).join('');
@@ -81,7 +88,7 @@ function langSwitch(lang, page, cls = '') {
 }
 function hreflangs(page) {
   const out = [];
-  for (const l of LANG_IDS) for (const h of LANGS[l].hreflang) out.push(`<link rel="alternate" hreflang="${h}" href="${ORIGIN}${pathFor(l, page)}">`);
+  for (const l of langsFor(page)) for (const h of LANGS[l].hreflang) out.push(`<link rel="alternate" hreflang="${h}" href="${ORIGIN}${pathFor(l, page)}">`);
   out.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathFor('ko', page)}">`);
   return out.join('\n');
 }
@@ -122,7 +129,7 @@ function footer(lang) {
   <nav class="site-foot-nav">
     <a href="/guide/">${escText(t('nav.guide'))}</a>
     <a href="/foxes/">${escText(CONTENT[lang].labels.foxes)}</a>
-    <a href="/about/">${escText(t('nav.about'))}</a>
+    ${EXTRA[lang] ? `<a href="/faq/">${escText(EXTRA[lang].labels.faq)}</a>\n    ` : ''}<a href="/about/">${escText(t('nav.about'))}</a>
     <a href="/privacy/">${escText(t('nav.privacy'))}</a>
     <a href="/terms/">${escText(t('nav.terms'))}</a>
   </nav>
@@ -173,14 +180,19 @@ const navBlock = (a, b) => `<p class="article-nav">
       ${b}
     </p>`;
 
+/** 보강 콘텐츠 렌더링: [제목, [문단…]] 목록 -> <h2><p>… (문자열이 '<' 로 시작하면 그대로 넣는다: 목록 등) */
+const renderSecs = (secs) => secs.map(([h, ps]) => `<h2>${h}</h2>\n    ${ps.map((p) => (p.startsWith('<') ? p : `<p>${p}</p>`)).join('\n    ')}`).join('\n    ');
+
 function guideIndex(lang) {
   const c = CONTENT[lang], g = c.guide.index, t = T[lang];
-  const cards = GUIDE_LINES.map(([id, emo, line]) => `<a class="guide-card" href="/guide/${id}/"><span class="guide-emo">${emo}</span><b>${escText(t('line.' + line))}</b><small>${escText(g.small)}</small></a>`).join('');
+  const ex = EXTRA[lang]?.guideIndex;
+  const cards = GUIDE_LINES.map(([id, emo, line]) => `<a class="guide-card" href="/guide/${id}/"><span class="guide-emo">${emo}</span><b>${escText(t('line.' + line))}</b><small>${escText(g.small)}</small></a>`).join('')
+    + (ex ? ex.cards.map(([id, emo, name, small]) => `<a class="guide-card" href="/guide/${id}/"><span class="guide-emo">${emo}</span><b>${escText(name)}</b><small>${escText(small)}</small></a>`).join('') : '');
   return { title: g.title, desc: g.desc, article: `${crumb(lang, escText(c.labels.guide))}
     <h1>${g.h1}</h1>
     <p class="bubble">${g.bubble}</p>
     <p>${g.intro}</p>
-    <div class="guide-list">
+    ${ex ? `<h2>${ex.h_how}</h2>\n    ${ex.how.map((x) => (x.startsWith('<') ? x : `<p>${x}</p>`)).join('\n    ')}\n    <h2>${ex.h_list}</h2>\n    ` : ''}<div class="guide-list">
       ${cards}
     </div>
     <p class="fine">${g.fine}</p>
@@ -188,7 +200,9 @@ function guideIndex(lang) {
 }
 function guideLine(lang, id) {
   const c = CONTENT[lang], g = c.guide[id], L = c.labels;
-  const secs = g.sections.map(([h, ps]) => `<h2>${h}</h2>\n    ${ps.map((p) => `<p>${p}</p>`).join('')}`).join('\n    ');
+  const baseSecs = g.sections.map(([h, ps]) => `<h2>${h}</h2>\n    ${ps.map((p) => `<p>${p}</p>`).join('')}`);
+  const exSecs = EXTRA[lang]?.guideLines?.[id];   // 보강 절은 '앱은 이렇게 봐요'(마지막 절) 앞에 넣는다
+  const secs = (exSecs ? [...baseSecs.slice(0, -1), renderSecs(exSecs), baseSecs[baseSecs.length - 1]] : baseSecs).join('\n    ');
   const nm = T[lang]('line.' + id);
   return { title: g.title, desc: g.desc, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(nm))}
     <h1>${g.h1}</h1>
@@ -196,6 +210,27 @@ function guideLine(lang, id) {
     ${secs}
     <p class="fine">${g.fine}</p>
     ${navBlock(`<a href="/guide/">${escText(L.back_guide)}</a>`, `<a class="btn primary" href="/">${escText(L.cta_read)}</a>`)}` };
+}
+/** 보강 가이드 글(손 고르기·촬영, 보조선·오해, 분석 원리): ko/en 전용 */
+function guideExtraPage(lang, key) {
+  const c = CONTENT[lang], L = c.labels, g = EXTRA[lang].guidePages[key];
+  return { title: g.title, desc: g.desc, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(g.crumb))}
+    <h1>${g.h1}</h1>
+    <p class="bubble">${g.bubble}</p>
+    ${renderSecs(g.sections)}
+    <p class="fine">${g.fine}</p>
+    ${navBlock(`<a href="/guide/">${escText(L.back_guide)}</a>`, `<a class="btn primary" href="/">${escText(L.cta_read)}</a>`)}` };
+}
+function faqPage(lang) {
+  const c = CONTENT[lang], L = c.labels, f = EXTRA[lang].faq;
+  const items = f.items.map(([q, a]) => `<section class="faq-item">\n      <h2>${q}</h2>\n      <p>${a}</p>\n    </section>`).join('\n    ');
+  return { title: f.title, desc: f.desc, jsonLd: faqLd(f.items), article: `${crumb(lang, escText(EXTRA[lang].labels.faq))}
+    <h1>${f.h1}</h1>
+    <p class="bubble">${f.bubble}</p>
+    <p>${f.intro}</p>
+    ${items}
+    <p class="fine">${f.fine}</p>
+    <p><a class="btn primary" href="/">${escText(L.cta_read)}</a></p>` };
 }
 function foxCard(lang, id) {
   const t = T[lang];
@@ -215,7 +250,7 @@ function foxIndex(lang) {
     <div class="fox-grid">
       ${TYPE_IDS.map((id) => foxCard(lang, id)).join('')}
     </div>
-    <p><a class="btn primary" href="/">${escText(c.labels.cta_fox)}</a></p>` };
+    ${EXTRA[lang] ? renderSecs(EXTRA[lang].foxIndex) + '\n    ' : ''}<p><a class="btn primary" href="/">${escText(c.labels.cta_fox)}</a></p>` };
 }
 /** 한국어 조사 자리표시자({은는} {이가} {을를})를 앞 글자의 받침에 맞게 고른다. 다른 언어 문구에는 없다. */
 function josa(s) {
@@ -225,6 +260,18 @@ function josa(s) {
     const has = c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0;
     return ch + PAIRS[k][has ? 0 : 1];
   });
+}
+function foxExtra(lang, id) {
+  const E = EXTRA[lang]; if (!E) return '';
+  const x = E.foxes[id], H = E.foxHeads;
+  return `<h2>${H.sig}</h2>
+    <p>${x.sig}</p>
+    <h2>${H.strengths}</h2>
+    <ul class="trait-list">${x.strengths.map((s) => `<li>${s}</li>`).join('')}</ul>
+    <h2>${H.work}</h2>
+    <p>${x.work}</p>
+    <h2>${H.advice}</h2>
+    <p>${x.advice}</p>`;
 }
 function foxPage(lang, id) {
   const c = CONTENT[lang], L = c.labels, t = T[lang], f = c.foxes[id];
@@ -242,7 +289,7 @@ function foxPage(lang, id) {
     <p>${f.intro}</p>
     <h2>${L.fox_h_traits}</h2>
     <ul class="trait-list">${f.traits.map((x) => `<li>${x}</li>`).join('')}</ul>
-    <h2>${L.fox_h_compat}</h2>
+    ${foxExtra(lang, id)}${EXTRA[lang] ? '\n    ' : ''}<h2>${L.fox_h_compat}</h2>
     <p>${L.fox_compat_intro}</p>
     <ul class="compat-list">${compat}</ul>
     <h2>${L.fox_h_others}</h2>
@@ -278,6 +325,14 @@ function privacyPage(lang) {
   };
 }
 const rawPage = (lang, k) => ({ title: CONTENT[lang][k].title, desc: CONTENT[lang][k].desc, article: CONTENT[lang][k].article });
+function aboutPage(lang) {
+  const m = rawPage(lang, 'about');
+  const ex = EXTRA[lang]?.about;
+  if (!ex) return m;
+  const i = m.article.indexOf('<h2>', m.article.indexOf('<h2>') + 4);   // 두 번째 h2(운영) 앞에 보강 절을 넣는다
+  if (i < 0) throw new Error('about: second <h2> not found (' + lang + ')');
+  return { ...m, desc: ex.desc || m.desc, article: `${m.article.slice(0, i)}${renderSecs(ex.sections)}\n    ${m.article.slice(i)}` };
+}
 
 // ---------- 홈 (앱 화면) ----------
 function privApp(lang) {
@@ -325,10 +380,13 @@ const PAGES = [
   ['/', null],
   ['/guide/', guideIndex], ...GUIDE_LINES.map(([id]) => [`/guide/${id}/`, (l) => guideLine(l, id)]),
   ['/foxes/', foxIndex], ...TYPE_IDS.map((id) => [`/foxes/${id}/`, (l) => foxPage(l, id)]),
-  ['/about/', (l) => rawPage(l, 'about')], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
+  ['/guide/hands/', (l) => guideExtraPage(l, 'hands')], ['/guide/minor/', (l) => guideExtraPage(l, 'minor')], ['/guide/how/', (l) => guideExtraPage(l, 'how')],
+  ['/faq/', faqPage],
+  ['/about/', aboutPage], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
 ];
 for (const lang of GEN) {
   for (const [page, fn] of PAGES) {
+    if (!langsFor(page).includes(lang)) continue;
     if (page === '/') { put(lang, page, homePage(lang)); continue; }
     const m = fn(lang);
     const isArticle = /^\/(foxes|guide)\/.+/.test(page);
@@ -337,12 +395,14 @@ for (const lang of GEN) {
   }
 }
 // sitemap (hreflang 대체 주소 포함). 공유 랜딩(/s/…)은 noindex 라 넣지 않는다.
-const urlset = PAGES.flatMap(([page]) => GEN.map((lang) => {
-  const alts = LANG_IDS.flatMap((l) => LANGS[l].hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${pathFor(l, page)}"/>`));
+const BOOSTED = /^\/(guide|foxes|about|faq)\//;   // 보강한 페이지(ko/en)의 lastmod 는 새 날짜
+const urlset = PAGES.flatMap(([page]) => GEN.filter((lang) => langsFor(page).includes(lang)).map((lang) => {
+  const lastmod = EXTRA[lang] && BOOSTED.test(page) ? LASTMOD_NEW : LASTMOD;
+  const alts = langsFor(page).flatMap((l) => LANGS[l].hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${pathFor(l, page)}"/>`));
   alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathFor('ko', page)}"/>`);
   return `  <url>
     <loc>${ORIGIN}${pathFor(lang, page)}</loc>
-    <lastmod>${LASTMOD}</lastmod>
+    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
 ${alts.join('\n')}
   </url>`;

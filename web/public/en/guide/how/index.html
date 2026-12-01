@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1236">
+<title>How Hoa the Fox Sage's Palm Reading Works, and Its Limits | Hoa the Fox Sage</title>
+<meta name="description" content="How the palm reading finds your lines in a photo, how measurements become a fox type and four luck ratings, and what its limits are.">
+<link rel="canonical" href="https://hoadosa.com/en/guide/how/">
+<link rel="alternate" hreflang="ko" href="https://hoadosa.com/guide/how/">
+<link rel="alternate" hreflang="en" href="https://hoadosa.com/en/guide/how/">
+<link rel="alternate" hreflang="x-default" href="https://hoadosa.com/guide/how/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hoa the Fox Sage's Palm Reading">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How Hoa the Fox Sage's Palm Reading Works, and Its Limits | Hoa the Fox Sage">
+<meta property="og:description" content="How the palm reading finds your lines in a photo, how measurements become a fox type and four luck ratings, and what its limits are.">
+<meta property="og:url" content="https://hoadosa.com/en/guide/how/">
+<meta property="og:image" content="https://hoadosa.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/site.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<meta name="google-adsense-account" content="ca-pub-1321078614012821">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Hoa the Fox Sage's Palm Reading Works, and Its Limits | Hoa the Fox Sage","description":"How the palm reading finds your lines in a photo, how measurements become a fox type and four luck ratings, and what its limits are.","author":{"@type":"Organization","name":"mbox solutions"},"publisher":{"@type":"Organization","name":"Hoa the Fox Sage's Palm Reading"},"mainEntityOfPage":"https://hoadosa.com/en/guide/how/"}</script>
+</head>
+<body class="site-page">
+<div id="app" class="site-app">
+  <div class="stars-bg"></div>
+
+  <header class="site-head">
+    <a class="site-brand" href="/">🦊 Hoa the Fox Sage</a>
+    <nav class="site-nav">
+      <a href="/en/guide/">Palm Guide</a>
+      <a href="/en/foxes/">All 12 Foxes</a>
+      <a href="/">Read my palm</a>
+      <details class="lang-switch"><summary aria-label="Language">🌐 <span>English</span></summary><ul class="lang-menu"><li><a href="/en/guide/how/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="/en/guide/how/" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li></ul></details>
+    </nav>
+  </header>
+
+  
+  <article class="site-article card">
+    <p class="crumb"><a href="/">Hoa the Fox Sage</a> & <a href="/en/guide/">Palm Guide</a> & How the analysis works</p>
+    <h1>🦊 How Does Hoa the Fox Sage Read a Palm?</h1>
+    <p class="bubble">Ho ho, why would a sage hide his tricks? Let me show you how one photo turns into a fox.</p>
+    <h2>1. Finding the lines in your photo</h2>
+    <p>Your photo is first resized, then a computer vision model (a YOLO-family segmentation model) trained to tell palm lines apart marks the regions where the life, head, heart and fate lines are likely to be. The model was trained on palm-line photo data, and the whole analysis runs inside the browser on your own phone.</p>
+    <p>The marked regions are thinned to a skeleton line. That keeps only the path a line takes, regardless of its thickness, so length and curve can be turned into numbers.</p>
+    <h2>2. Turning lines into numbers</h2>
+    <p>For each line the app measures the values below. Lengths are ratios to the width of your palm, so hands that are large or small, and photos taken close or far, are compared on similar terms.</p>
+    <ul class="trait-list"><li><b>Length</b>: the line's length relative to palm width</li><li><b>Curve</b>: how winding the line is and how far its end bends up or down</li><li><b>Slope and start/end position</b>: how far the head line descends, which finger zone the heart line ends under, and so on</li><li><b>Breaks and branches</b>: the number of gaps and forks</li><li><b>Clarity and thickness</b>: how crisp the line is (a soft hint only)</li><li><b>Relations between lines</b>: whether the life and head lines start together, and how wide the gap between heart and head lines is</li></ul>
+    <p>If a line is not picked up in the photo it is treated as absent, and the rules that depend on it simply do not fire. A few rules can nudge a star rating down slightly, but the screen only shows neutral or positive wording such as "a bond that deepens slowly," never anything that stokes worry.</p>
+    <h2>3. From numbers to stars and a fox</h2>
+    <p>The measured numbers are first converted to "top X%." To show how a length compares with other people, the app compares against a reference set built from many palm photos.</p>
+    <p>Next the numbers are checked against a rule table of traditional palmistry lore. For example, a heart line that reaches under the index finger adds to the Love rating, and a long, straight head line adds to Wealth and Career. Wealth, Love, Health and Career each start from a base score, move up or down a little by the rules, and come out as one to five stars. The reason lines on the screen come only from rules that raised the score.</p>
+    <p>One of the twelve fox types is chosen by the highest weighted sum of several signals taken from line shapes and the four ratings, plus a small per-fox adjustment. See the <a class="link" href="/en/foxes/">All 12 Foxes</a> page for more.</p>
+    <h2>Limits, stated plainly</h2>
+    <ul class="trait-list"><li><b>The photo changes the result.</b> Light, angle, focus and how flat your hand is can give the same hand different numbers.</li><li><b>Flat photos only.</b> The app does not measure the hand's depth, thickness or changes when you tense it.</li><li><b>Only four main lines.</b> Minor lines such as the sun, mercury and marriage lines are not measured.</li><li><b>The readings come from tradition.</b> A causal link between palm lines and personality or fortune has not been scientifically proven.</li><li><b>Do not use it for medical, legal or financial decisions.</b> Hoa the Fox Sage is an entertainment service, just for fun.</li></ul>
+    <p>If you like your result, share it with a friend. If you do not, laugh it off. That is the best way to use this service.</p>
+    <h2>How is my privacy handled?</h2>
+    <p>Your photo is never uploaded. It is processed only on your device. After the analysis the app may send <b>anonymous numbers</b> such as line length and curvature, solely to tune the reference scale, and you can turn that off. See the <a class="link" href="/en/privacy/">Privacy notice</a> for details.</p>
+    <p class="fine">These articles retell traditional palmistry just for fun. They do not replace medical, legal, financial or career advice.</p>
+    <p class="article-nav">
+      <a href="/en/guide/">← Palm Guide</a>
+      <a class="btn primary" href="/">Read my palm ✨</a>
+    </p>
+  </article>
+
+
+<footer class="site-foot">
+  <nav class="site-foot-nav">
+    <a href="/en/guide/">Palm Guide</a>
+    <a href="/en/foxes/">All 12 Foxes</a>
+    <a href="/en/faq/">FAQ</a>
+    <a href="/en/about/">About</a>
+    <a href="/en/privacy/">Privacy</a>
+    <a href="/en/terms/">Terms</a>
+  </nav>
+  <p class="site-foot-copy">© mbox solutions · Hoa the Fox Sage's Palm Reading</p>
+</footer>
+
+</div>
+<script defer src="/js/langbar.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 // 수집(Supabase)은 꺼 둔다(hoa_collect=off). 손바닥 사진은 로컬 테스트용 val 이미지만 쓴다.
 import { chromium } from 'playwright-core';
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { execFileSync } from 'child_process';
-import { LANGS, LANG_IDS, pathFor } from '../public/js/i18n/langs.js';
+import { LANGS, LANG_IDS, pathFor, langsFor } from '../public/js/i18n/langs.js';
 import { RULES } from '../public/js/rules.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -88,10 +88,10 @@ const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(
     if (isShare) { if (!/name="robots" content="noindex,follow"/.test(html)) noindex.push(rel); if (!html.includes(`/img/share/${lang === 'ko' ? '' : lang + '/'}`)) noindex.push(rel + ' og:image'); if (!html.includes('id="sl-start"') || !html.includes('share_landing_view')) noindex.push(rel + ' landing'); continue; }
     if (!html.includes(`<link rel="canonical" href="https://hoadosa.com${rel}">`)) can.push(rel);
     const base = rel.replace(LANGS[lang].prefix, '') || '/';
-    for (const l of LANG_IDS) for (const h of LANGS[l].hreflang) if (!html.includes(`hreflang="${h}" href="https://hoadosa.com${pathFor(l, base)}"`)) hre.push(`${rel}:${h}`);
+    for (const l of langsFor(base)) for (const h of LANGS[l].hreflang) if (!html.includes(`hreflang="${h}" href="https://hoadosa.com${pathFor(l, base)}"`)) hre.push(`${rel}:${h}`);
     if (!html.includes(`hreflang="x-default" href="https://hoadosa.com${base}"`)) hre.push(`${rel}:x-default`);
     if (!/class="lang-switch/.test(html)) sw.push(rel);
-    for (const l of LANG_IDS) if (!fs.existsSync(path.join(pub, pathFor(l, base), 'index.html'))) hre.push(`${rel}: missing ${l} page`);
+    for (const l of langsFor(base)) if (!fs.existsSync(path.join(pub, pathFor(l, base), 'index.html'))) hre.push(`${rel}: missing ${l} page`);
   }
   check('static_pages_no_hangul', leaks.length === 0 && pages.length >= 3 * 22, { n: pages.length, leaks: leaks.slice(0, 6) });
   check('hreflang_complete_and_reciprocal', hre.length === 0, { bad: hre.slice(0, 6) });

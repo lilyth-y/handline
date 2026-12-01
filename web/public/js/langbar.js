@@ -42,6 +42,8 @@
   if (load(DISMISS) === '1') return;
   var want = (saved && LANGS[saved]) ? saved : browserLang();
   if (!want || want === here || !LANGS[want]) return;
+  // 한국어·영어로만 있는 페이지에는 없는 언어를 제안하지 않는다
+  if (/^\/(faq|guide\/(hands|minor|how))\/?$/.test(strip(location.pathname)) && want !== 'ko' && want !== 'en') return;
   var bar = document.createElement('div');
   bar.className = 'langbar'; bar.setAttribute('role', 'region'); bar.setAttribute('lang', want === 'zh-tw' ? 'zh-TW' : want);
   var msg = document.createElement('span'); msg.textContent = LANGS[want].msg;
