@@ -26,7 +26,7 @@ export default {
      `If the line breaks, thins out and then picks up again, many stories read it as a new chapter in life: a move, a job change, a shift in habits. Little twigs sprouting toward the thumb meant fresh energy welling up, and an island-like gap was sometimes seen as a stretch for resting. Whatever the reading, it is less a warning than a hint to look at your own rhythm.`,
      `The life line is never alone. Whether it joins or separates from the head line that starts right beside it can be read as caution versus independence. Hoa the Fox Sage also keeps this relationship in mind when looking at how you start things.`]],
     [`How the Hoa the Fox Sage app looks at it`, [
-     `The app measures the life line only in a flat (2D) photo of your palm. It does not measure 3D curves, the thickness of your hand, or changes when you tense it.`,
+     `The app measures the life line only in a flat (2D) photo of your palm. It does not measure the depth of your hand, its thickness, or changes when you tense it.`,
      `It takes the line's length relative to the width of your palm, and the curve of the arc around your thumb (how wide it swings). It also checks for breaks and for branches splitting off the main line. Clarity and thickness are only used as soft signals, and if the light or focus is blurry the same hand can give slightly different numbers.`,
      `The measurements are just material for talking about vitality and rhythm against traditional rules, not a health diagnosis. Please enjoy the result lightly, just for fun.`]],
    ],
@@ -46,7 +46,7 @@ export default {
      `Starting joined to the life line was read as careful and well prepared, and starting apart as independent and driven. A break meant a turning point in thinking or a shift of interests, and branches meant thoughts blooming in several directions. A crisp, clear line can mean a time of good focus, and one that looks chained can mean a time of holding many things at once.`,
      `The head line is also discussed through its distance from the heart line. A wide gap is read as a generous heart, a narrow one as sensitivity or a tendency to tension. The gap is not an absolute personality score either.`]],
     [`How the Hoa the Fox Sage app looks at it`, [
-     `In a flat photo, the app measures the head line's relative length, how much it curves and slopes, and where it breaks or branches. It does not look at the 3D shape of your hand and only uses ratios based on palm width.`,
+     `In a flat photo, the app measures the head line's relative length, how much it curves and slopes, and where it breaks or branches. It does not look at the depth of your hand and only uses ratios based on palm width.`,
      `Whether the line starts together with the life line, and how straight or curved it is, are used when talking about how you start things and the grain of your thinking. Light, angle, and how much you spread or curl your fingers can change how the curve looks, so it helps to pick the photo where your palm is flattest and the lines are clearest.`,
      `The result does not predict intelligence or school grades. It is a light palm reading that sets the grain of your palm beside traditional stories.`]],
    ],
@@ -66,7 +66,7 @@ export default {
      `A long heart line was said to mean a wide, deep-staying heart, and many little twigs that people gather around you and several sparks of connection pass by. A break is often read as a new chapter in feelings, or a time of regrouping. A clear line meant steady sincerity, and one that looks scattered in several strands a time of warmth that does not rest in one place.`,
      `Some traditions also read a wide gap between the heart and head lines as generosity and a narrow one as fine sensitivity. Either way, Hoa the Fox Sage prefers to see it not as good or bad, but as a difference in grain in how you relate to people.`]],
     [`How the Hoa the Fox Sage app looks at it`, [
-     `In a flat photo, the app measures the heart line's relative length, how much it curves upward, and its breaks and branches. It also notes where under the fingers it reaches, but does not measure the 3D contours of the hand. All lengths are ratios based on palm width.`,
+     `In a flat photo, the app measures the heart line's relative length, how much it curves upward, and its breaks and branches. It also notes where under the fingers it reaches, but does not measure the contours of the hand. All lengths are ratios based on palm width.`,
      `Branches and curve are used when talking about connections and expression, and length and breaks when talking about depth of feeling and change. A ring covering the line or fingers curled too tightly can change where the end appears, so a photo with relaxed fingers and a brightly lit palm works best.`,
      `The result does not predict a partner or judge your personality. It translates the feelings flowing across your palm into the language of traditional palmistry, just for fun.`]],
    ],
@@ -86,7 +86,7 @@ export default {
      `A line stretching long toward the fingers meant strength to keep going toward a dream, and one that breaks or veers sideways many stories read as a career change or a shift of role. Many branches meant varied interests and activities, and meeting other lines was sometimes read as a person or event changing the flow of your work.`,
      `A hand with no visible fate line is by no means an "unlucky hand." Old tales often read such hands as the type who make their own road rather than follow a set one. Hoa the Fox Sage likewise never forces a missing line into an ominous reading.`]],
     [`How the Hoa the Fox Sage app looks at it`, [
-     `The app first checks whether a fate line is visible in the flat photo, and if so measures its relative length against palm width and looks for breaks and branches. It does not measure the 3D depth of your hand.`,
+     `The app first checks whether a fate line is visible in the flat photo, and if so measures its relative length against palm width and looks for breaks and branches. It does not measure the depth of your hand.`,
      `If the line is faint or overlaps creases, "present" and "absent" can flip depending on the photo. A photo where your wrist is not cut off and the whole palm is evenly lit helps the measurement. The fate line varies a lot from person to person, so not finding one is not a failure.`,
      `The app's career luck story is the result of setting this line's presence, length and relation to other lines against traditional rules. It is not a diagnosis for choosing a career, so please enjoy it only as a hint, just for fun.`]],
    ],

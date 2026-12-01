@@ -67,3 +67,11 @@ PLSU + 11K Hands, features from this browser pipeline). `gen_calib.cjs` copies i
 - 한국 전용: 카카오 애드핏·쿠팡 파트너스·후원은 한국어 페이지에서만 (monetize.js/adfit.js 값은 그대로, 비한국어에서는 마운트/표시하지 않음).
 - 추적: `window.va` 이벤트마다 `lang` 속성이 붙는다. Supabase `palm_features.client_hint` 는 CHECK 제약(`kakao|mobile|desktop|other`)이라 언어를 넣지 않았다(스키마 변경 필요).
 - 테스트: `node tests/i18n.mjs` (사전 키 일치 · 한글 누출 없음 · 브라우저로 언어별 결과/공유/비교/스토리 카드), 스크린샷 `OUT=… node tests/shots_i18n.mjs`.
+
+## 보강 콘텐츠 (ko · en 전용: FAQ · 가이드 심화 · 도감 상세 · 소개)
+
+애드센스 "가치가 별로 없는 콘텐츠" 대응으로 추가. 본문은 `i18n/extra.ko.mjs` · `i18n/extra.en.mjs` 에 있고 `tools/gen_i18n.mjs` 가 기존 `content.<lang>.mjs` 본문 사이/뒤에 끼워 넣는다.
+- 새 페이지(ko/en만): `/faq/` `/guide/hands/` `/guide/minor/` `/guide/how/`. 일부 언어에만 있는 페이지는 `public/js/i18n/langs.js` 의 `PAGE_LANGS` 에 등록 (hreflang · 언어 전환 · sitemap · 언어 자동 이동이 이를 따른다).
+- 기존 페이지 보강(ko/en): 4대 선 가이드(길이·깊이·기울기·갈래), 도감 목차(유형이 정해지는 법), 여우 12종 상세(대표 손금 특징·강점·일과 관계·조언), 소개(만든 이유·프라이버시 설계·한계).
+- ja / zh-tw 는 기존 그대로. 12여우 "대표 손금 특징"은 `interpret/rules.yaml` 의 유형 가중치와 일치해야 한다 — 규칙을 바꾸면 이 글도 같이 고칠 것.
+- 검증: `node tools/gen_i18n.mjs --check` · `node tests/static_pages.mjs` (의존성 없음: 링크·메타·sitemap·robots·ads.txt 점검) · `node tests/i18n.mjs`.
