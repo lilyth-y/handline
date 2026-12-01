@@ -4,7 +4,7 @@
 // 문구: public/js/i18n/<lang>.js (앱+공용 사전), i18n/content.<lang>.mjs (가이드·도감·소개·약관 본문).
 // 공유 랜딩(/s/…)과 OG 이미지는 tools/gen_share_og.mjs.
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-import { LANGS, LANG_IDS, ORIGIN, pathFor, langsFor } from '../public/js/i18n/langs.js';
+import { LANGS, LANG_IDS, ORIGIN, pathFor, langsFor, GUIDE_ARTICLES } from '../public/js/i18n/langs.js';
 import { makeT } from '../public/js/i18n/core.js';
 import { RULES } from '../public/js/rules.js';
 import { TYPE_EMOJI } from '../public/js/copy.js';
@@ -15,6 +15,7 @@ const CHECK = process.argv.includes('--check');
 const LASTMOD = '2026-11-19';
 const LASTMOD_NEW = '2026-12-02';   // 본문을 보강한 페이지(ko/en)
 const EXTRA_LANGS = ['ko', 'en'];   // i18n/extra.<lang>.mjs (애드센스 재심사용 보강 콘텐츠). ja/zh-tw 는 기존 그대로
+const ARTICLE_DATE = '2026-12-02';  // 심층 가이드 12편(i18n/articles.<lang>.mjs) 작성·수정일
 
 const TYPE_IDS = RULES.types.map((x) => x.id);
 const GUIDE_LINES = [['life', '🌿', 'life'], ['head', '⭐', 'head'], ['heart', '💕', 'heart'], ['fate', '🏆', 'fate']];
@@ -23,11 +24,14 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const escText = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 const GEN = (process.env.GEN_LANGS || LANG_IDS.join(',')).split(',');  // 개발용: GEN_LANGS=ko 처럼 일부만
-const DICTS = {}, CONTENT = {}, T = {}, EXTRA = {};
+const DICTS = {}, CONTENT = {}, T = {}, EXTRA = {}, ARTICLES = {};
 for (const l of GEN) {
   DICTS[l] = (await import(`../public/js/i18n/${l}.js`)).default;
   CONTENT[l] = (await import(`../i18n/content.${l}.mjs`)).default;
-  if (EXTRA_LANGS.includes(l)) EXTRA[l] = (await import(`../i18n/extra.${l}.mjs`)).default;
+  if (EXTRA_LANGS.includes(l)) {
+    EXTRA[l] = (await import(`../i18n/extra.${l}.mjs`)).default;
+    ARTICLES[l] = (await import(`../i18n/articles.${l}.mjs`)).default;
+  }
   T[l] = makeT(DICTS[l], (k) => { throw new Error(`missing i18n key ${k} (${l})`); });
 }
 
@@ -49,12 +53,13 @@ function webAppLd(lang) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 }
-function articleLd(lang, page, { title, desc }) {
+function articleLd(lang, page, { title, desc, date }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
     description: desc,
+    ...(date ? { inLanguage: LANGS[lang].html, datePublished: date, dateModified: date, image: `${ORIGIN}/img/og.jpg` } : {}),
     author: { '@type': 'Organization', name: 'mbox solutions' },
     publisher: { '@type': 'Organization', name: T[lang]('brand.title') },
     mainEntityOfPage: `${ORIGIN}${pathFor(lang, page)}`,
@@ -183,9 +188,40 @@ const navBlock = (a, b) => `<p class="article-nav">
 /** 보강 콘텐츠 렌더링: [제목, [문단…]] 목록 -> <h2><p>… (문자열이 '<' 로 시작하면 그대로 넣는다: 목록 등) */
 const renderSecs = (secs) => secs.map(([h, ps]) => `<h2>${h}</h2>\n    ${ps.map((p) => (p.startsWith('<') ? p : `<p>${p}</p>`)).join('\n    ')}`).join('\n    ');
 
+/** 가이드 카드 정보: 4대 기본선(content) · 보강 글(extra) · 심층 글(articles) 을 한 곳에서 찾는다. */
+function guideCardInfo(lang, id) {
+  const c = CONTENT[lang], t = T[lang];
+  const line = GUIDE_LINES.find(([x]) => x === id);
+  if (line) return [line[1], t('line.' + line[2]), c.guide.index.small];
+  const ex = EXTRA[lang]?.guideIndex?.cards.find(([x]) => x === id);
+  if (ex) return [ex[1], ex[2], ex[3]];
+  const a = ARTICLES[lang]?.articles[id];
+  if (a) return [a.emo, a.card, a.small];
+  throw new Error(`guide card ${id} missing (${lang})`);
+}
+const guideCard = (lang, id) => { const [emo, name, small] = guideCardInfo(lang, id); return `<a class="guide-card" href="/guide/${id}/"><span class="guide-emo">${emo}</span><b>${escText(name)}</b><small>${escText(small)}</small></a>`; };
 function guideIndex(lang) {
   const c = CONTENT[lang], g = c.guide.index, t = T[lang];
   const ex = EXTRA[lang]?.guideIndex;
+  const ai = ARTICLES[lang]?.index;
+  if (ai) {   // ko/en: 주제별(기본선 심화 / 특수 손금 / 손 모양·언덕 / 활용·원리) 목차
+    const toc = ai.cats.map(([id, h]) => `<li><a href="#cat-${id}">${escText(h)}</a></li>`).join('');
+    const cats = ai.cats.map(([id, h, p, ids]) => `<h2 id="cat-${id}">${escText(h)}</h2>
+    <p>${p}</p>
+    <div class="guide-list">
+      ${ids.map((x) => guideCard(lang, x)).join('')}
+    </div>`).join('\n    ');
+    return { title: ai.title || g.title, desc: ai.desc || g.desc, article: `${crumb(lang, escText(c.labels.guide))}
+    <h1>${g.h1}</h1>
+    <p class="bubble">${g.bubble}</p>
+    <p>${ai.intro || g.intro}</p>
+    <nav class="toc" aria-label="${esc(ai.h_cats)}"><b>${escText(ai.h_cats)}</b><ol>${toc}</ol></nav>
+    <h2>${ex.h_how}</h2>
+    ${ex.how.map((x) => (x.startsWith('<') ? x : `<p>${x}</p>`)).join('\n    ')}
+    ${cats}
+    <p class="fine">${g.fine}</p>
+    <p><a class="btn primary" href="/">${escText(c.labels.cta_read)}</a></p>` };
+  }
   const cards = GUIDE_LINES.map(([id, emo, line]) => `<a class="guide-card" href="/guide/${id}/"><span class="guide-emo">${emo}</span><b>${escText(t('line.' + line))}</b><small>${escText(g.small)}</small></a>`).join('')
     + (ex ? ex.cards.map(([id, emo, name, small]) => `<a class="guide-card" href="/guide/${id}/"><span class="guide-emo">${emo}</span><b>${escText(name)}</b><small>${escText(small)}</small></a>`).join('') : '');
   return { title: g.title, desc: g.desc, article: `${crumb(lang, escText(c.labels.guide))}
@@ -221,6 +257,34 @@ function guideExtraPage(lang, key) {
     <p class="fine">${g.fine}</p>
     ${navBlock(`<a href="/guide/">${escText(L.back_guide)}</a>`, `<a class="btn primary" href="/">${escText(L.cta_read)}</a>`)}` };
 }
+/** 심층 손금 가이드 12편 (ko/en 전용): 목차 · 작성/수정일 · Article JSON-LD · 함께 읽으면 좋은 글 · 분석 CTA */
+function articlePage(lang, slug) {
+  const c = CONTENT[lang], L = c.labels, A = ARTICLES[lang], al = A.labels, a = A.articles[slug];
+  if (!a) throw new Error(`article ${slug} missing (${lang})`);
+  const toc = a.sections.map(([id, h]) => `<li><a href="#${id}">${h.replace(/<[^>]+>/g, '')}</a></li>`).join('');
+  const secs = a.sections.map(([id, h, ps]) => `<h2 id="${id}">${h}</h2>\n    ${ps.map((p) => (p.startsWith('<') ? p : `<p>${p}</p>`)).join('\n    ')}`).join('\n    ');
+  if (a.related.length < 3 || a.related.length > 4 || a.related.includes(slug)) throw new Error(`article ${slug}: related must be 3~4 other guides`);
+  return { title: a.title, desc: a.desc, date: ARTICLE_DATE, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(a.crumb))}
+    <h1>${a.h1}</h1>
+    <p class="post-meta">${escText(al.published)} <time datetime="${ARTICLE_DATE}">${ARTICLE_DATE}</time> · ${escText(al.updated)} <time datetime="${ARTICLE_DATE}">${ARTICLE_DATE}</time> · mbox solutions</p>
+    <p class="bubble">${a.bubble}</p>
+    <p class="lead">${a.lead}</p>
+    <aside class="note"><b>${escText(al.note_h)}</b> ${a.note}</aside>
+    <nav class="toc" aria-label="${esc(al.toc)}"><b>${escText(al.toc)}</b><ol>${toc}</ol></nav>
+    ${secs}
+    <section class="cta-box">
+      <h2>${escText(al.cta_h)}</h2>
+      <p>${escText(al.cta_p)}</p>
+      <p><a class="btn primary" href="/">${escText(al.cta_btn)}</a></p>
+    </section>
+    <h2>${escText(al.related)}</h2>
+    <div class="guide-list">
+      ${a.related.map((x) => guideCard(lang, x)).join('')}
+    </div>
+    <p class="fine">${EXTRA[lang].guidePages.hands.fine}</p>
+    ${navBlock(`<a href="/guide/">${escText(L.back_guide)}</a>`, `<a class="btn primary" href="/">${escText(L.cta_read)}</a>`)}` };
+}
+const ARTICLE_SLUGS = GUIDE_ARTICLES;
 function faqPage(lang) {
   const c = CONTENT[lang], L = c.labels, f = EXTRA[lang].faq;
   const items = f.items.map(([q, a]) => `<section class="faq-item">\n      <h2>${q}</h2>\n      <p>${a}</p>\n    </section>`).join('\n    ');
@@ -381,6 +445,7 @@ const PAGES = [
   ['/guide/', guideIndex], ...GUIDE_LINES.map(([id]) => [`/guide/${id}/`, (l) => guideLine(l, id)]),
   ['/foxes/', foxIndex], ...TYPE_IDS.map((id) => [`/foxes/${id}/`, (l) => foxPage(l, id)]),
   ['/guide/hands/', (l) => guideExtraPage(l, 'hands')], ['/guide/minor/', (l) => guideExtraPage(l, 'minor')], ['/guide/how/', (l) => guideExtraPage(l, 'how')],
+  ...ARTICLE_SLUGS.map((slug) => [`/guide/${slug}/`, (l) => articlePage(l, slug)]),
   ['/faq/', faqPage],
   ['/about/', aboutPage], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
 ];

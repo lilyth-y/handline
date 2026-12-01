@@ -31,7 +31,7 @@
   var want = pickLang();
   if (want === 'ko' || !DEST[want]) return;
   // 한국어·영어로만 있는 페이지(FAQ·보강 가이드)는 ja/zh-tw 브라우저를 영어 판으로 보낸다
-  if (/^\/(faq|guide\/(hands|minor|how))$/.test(path) && want !== 'en') want = 'en';
+  if (/^\/(faq|guide\/(hands|minor|how|simian-line|m-line|life-line-patterns|heart-line-love|head-line-career|fate-line-changes|mounts|hand-shapes|palm-changes|compatibility|east-vs-west|photo-checklist))$/.test(path) && want !== 'en') want = 'en';
 
   var suffix = path === '/' ? '/' : path;
   var href = DEST[want] + suffix + location.search + location.hash;

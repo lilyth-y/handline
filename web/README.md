@@ -74,4 +74,5 @@ PLSU + 11K Hands, features from this browser pipeline). `gen_calib.cjs` copies i
 - 새 페이지(ko/en만): `/faq/` `/guide/hands/` `/guide/minor/` `/guide/how/`. 일부 언어에만 있는 페이지는 `public/js/i18n/langs.js` 의 `PAGE_LANGS` 에 등록 (hreflang · 언어 전환 · sitemap · 언어 자동 이동이 이를 따른다).
 - 기존 페이지 보강(ko/en): 4대 선 가이드(길이·깊이·기울기·갈래), 도감 목차(유형이 정해지는 법), 여우 12종 상세(대표 손금 특징·강점·일과 관계·조언), 소개(만든 이유·프라이버시 설계·한계).
 - ja / zh-tw 는 기존 그대로. 12여우 "대표 손금 특징"은 `interpret/rules.yaml` 의 유형 가중치와 일치해야 한다 — 규칙을 바꾸면 이 글도 같이 고칠 것.
+- 심층 가이드 12편(ko/en만, 2026-12-02): 본문은 `i18n/articles.ko.mjs` · `i18n/articles.en.mjs`, 주소 목록은 `langs.js` 의 `GUIDE_ARTICLES` (PAGE_LANGS · 언어 자동 이동 스크립트도 이 목록을 따른다). 생성기 `articlePage` 가 목차 · 작성/수정일 · `Article` JSON-LD(datePublished/dateModified) · 관련 글 3~4개 · 분석 CTA 를 붙인다. `/guide/` 목차는 주제별(기본선 심화 / 특수 손금 / 손 모양·언덕 / 활용·원리)로 묶는다. 앱이 재지 않는 요소(언덕·손 모양·결혼선 등)는 글마다 '읽기 전에' 상자에서 전통 수상학 참고임을 밝힌다.
 - 검증: `node tools/gen_i18n.mjs --check` · `node tests/static_pages.mjs` (의존성 없음: 링크·메타·sitemap·robots·ads.txt 점검) · `node tests/i18n.mjs`.

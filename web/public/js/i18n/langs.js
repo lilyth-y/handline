@@ -22,11 +22,16 @@ export function stripLang(pathname) {
 /** pathFor('en', '/guide/') -> '/en/guide/', pathFor('ko', '/guide/') -> '/guide/' */
 export const pathFor = (lang, p = '/') => `${LANGS[lang].prefix}${p}`;
 
+/** 한국어·영어로만 있는 심층 가이드 글 주소(slug). 생성기·언어 전환 스크립트가 같이 쓴다. */
+export const GUIDE_ARTICLES = ['simian-line', 'm-line', 'life-line-patterns', 'heart-line-love', 'head-line-career', 'fate-line-changes', 'mounts', 'hand-shapes', 'palm-changes', 'compatibility', 'east-vs-west', 'photo-checklist'];
+
 /** 일부 언어로만 제공하는 페이지(나머지 언어 페이지는 아직 없다). 없으면 모든 언어. 생성기·테스트·sitemap·언어 전환이 같이 쓴다. */
 export const PAGE_LANGS = {
   '/faq/': ['ko', 'en'],
   '/guide/hands/': ['ko', 'en'],
   '/guide/minor/': ['ko', 'en'],
   '/guide/how/': ['ko', 'en'],
+  // 심층 가이드 12편 (i18n/articles.<lang>.mjs)
+  ...Object.fromEntries(GUIDE_ARTICLES.map((s) => [`/guide/${s}/`, ['ko', 'en']])),
 };
 export const langsFor = (page) => PAGE_LANGS[page] || LANG_IDS;
