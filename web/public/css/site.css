@@ -31,6 +31,18 @@ body.site-page{background:var(--navy);min-height:100vh}
 .article-nav{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:18px}
 .article-nav>a:not(.btn){color:var(--muted);font-size:14px;text-decoration:none}
 .site-article .btn{text-decoration:none;box-sizing:border-box}
+/* In-depth guide articles: meta line, lead, note, table of contents, step lists, CTA */
+.post-meta{margin:-6px 0 12px;color:var(--muted);font-size:12.5px}
+.site-article .lead{font-size:16px}
+.site-article .note{margin:0 0 16px;padding:12px 14px;border-left:3px solid var(--gold);background:#ffffff0b;border-radius:0 12px 12px 0;font-size:14px;line-height:1.65}
+.site-article .toc{margin:0 0 18px;padding:12px 14px;background:#ffffff08;border:1px solid #b9a7ff2a;border-radius:14px;font-size:14px}
+.site-article .toc ol{margin:6px 0 0;padding-left:20px;line-height:1.8}
+.site-article .toc a{color:var(--lav2)}
+.site-article .step-list{margin:0 0 14px;padding-left:22px;line-height:1.75;font-size:15.5px}
+.site-article .step-list li,.site-article .trait-list li{margin-bottom:6px}
+.site-article h2[id]{scroll-margin-top:16px}
+.site-article .cta-box{margin:24px 0 8px;padding:16px 14px;border:1px solid var(--gold);border-radius:16px;background:#ffd36a10;text-align:center}
+.site-article .cta-box h2{margin-top:0}
 .site-foot{width:100%;margin-top:22px;padding-top:16px;border-top:1px solid #b9a7ff22;text-align:center;position:relative;z-index:1}
 .screen>.site-foot{margin-top:18px}
 .site-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}
