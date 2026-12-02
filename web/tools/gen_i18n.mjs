@@ -124,7 +124,7 @@ ${hreflangs(page)}
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 ${lang === 'ko' ? '<script src="/js/langredirect.js"></script>\n' : ''}<script defer src="/_vercel/insights/script.js"></script>
 <meta name="google-adsense-account" content="ca-pub-1321078614012821">
-${(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map(jsonLdTag).join('\n')}
+${page === '/' ? '<meta name="google-site-verification" content="WgO_zllcQj9byqFvfg0Bf2edykkxyrN8cIp4FZMo2D4" />\n' : ''}${(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map(jsonLdTag).join('\n')}
 </head>
 `;
 }
