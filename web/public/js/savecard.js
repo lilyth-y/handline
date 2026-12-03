@@ -4,6 +4,9 @@
 // and show a long-press modal plus an "open in external browser" link.
 
 export function isInApp(ua) {
+  // ANDROID-SHELL: the Play app WebView is a first-party shell with a real share
+  // sheet and downloads, not a restricted in-app browser (KakaoTalk, Instagram, …).
+  if (typeof window !== 'undefined' && window.HOA_ANDROID_APP) return false;
   return /KAKAOTALK|NAVER\(inapp|; wv\)|Instagram|FBAN|FBAV|Line\//i.test(ua || '');
 }
 export function isIOS(ua) {

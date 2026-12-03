@@ -237,17 +237,23 @@ $('#s-result').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.k
 // ------------------------------------------------------------------ share (친구와 손금 비교해보기)
 const UA = navigator.userAgent || '';
 const IN_APP = isInApp(UA);
+// ANDROID-SHELL: Capacitor WebView origin may be https://localhost (or a custom hostname).
+// Share links, OG images, and "open in browser" URLs must always point at the public site.
+function publicOrigin() {
+  if (typeof window !== 'undefined' && window.HOA_ANDROID_APP) return 'https://hoadosa.com';
+  return window.location.origin;
+}
 const starsOf = (r) => Object.values(r.lucks).map((l) => l.stars);
 // 공유 링크/문구/제목. kind: 'self' = 내 결과로 비교 신청, 'compare' = 우리 궁합 결과 공유(둘의 유형·궁합 % 포함)
 const pairName = (id) => `${TYPE_EMOJI[id] || ''} ${typeName(id)}`.trim();
 function sharePayload(kind = 'self') {
   const r = state.result?.res, pr = state.result?.profile;
-  if (!r) return { url: new URL(L('/') + '?ref=share', location.origin).href, text: '', title: tr('brand.title') };
+  if (!r) return { url: new URL(L('/') + '?ref=share', publicOrigin()).href, text: '', title: tr('brand.title') };
   const stars = starsOf(r).join(''), lines = pr ? encodeLines(pr) : '';
   if (kind === 'compare' && state.compare) {
     const { cmp, fr } = state.compare;
     return {
-      url: shareLink(location.origin, r.type.id, stars, lines, { f: fr.t.id, c: cmp.score }, LANG),
+      url: shareLink(publicOrigin(), r.type.id, stars, lines, { f: fr.t.id, c: cmp.score }, LANG),
       title: tr('share.cmp.title', { score: cmp.score }),
       desc: tr('share.cmp.desc', { me: pairName(r.type.id), fr: pairName(fr.t.id), msg: cmp.msg }),
       text: tr('share.cmp.text', { score: cmp.score, me: pairName(r.type.id), fr: pairName(fr.t.id), msg: cmp.msg }),
@@ -255,7 +261,7 @@ function sharePayload(kind = 'self') {
   }
   const rows = Object.entries(r.lucks).map(([k, v]) => `${LUCK_EMOJI[k]} ${luckLabel(k)} ${'★'.repeat(v.stars)}${'☆'.repeat(5 - v.stars)}`);
   return {
-    url: shareLink(location.origin, r.type.id, stars, lines, null, LANG),
+    url: shareLink(publicOrigin(), r.type.id, stars, lines, null, LANG),
     title: tr('share.self.title', { name: typeName(r.type.id) }),
     desc: `${TYPE_EMOJI[r.type.id] || ''} ${typeCopy(r.type.id).intro} ${tr('share.self.desc')}`,
     text: tr('share.self.text', { name: typeName(r.type.id), rows: rows.join('\n') }),
@@ -265,7 +271,7 @@ const shareURL = () => sharePayload('self').url;
 const shareText = () => sharePayload('self').text;
 // 결과 카드 다시 그리기(?save=1)는 앱 본문(/)에서 열려야 하므로 따로 만든다
 function appURL() {
-  const r = state.result?.res, u = new URL(L('/'), location.origin);
+  const r = state.result?.res, u = new URL(L('/'), publicOrigin());
   if (r) { u.searchParams.set('t', r.type.id); u.searchParams.set('s', starsOf(r).join('')); }
   u.searchParams.set('ref', 'share');
   return u.href;
@@ -309,7 +315,7 @@ async function shareCopyMessage(src, kind = 'self') {
 async function shareKakao(src, kind = 'self') {
   const r = state.result?.res; if (!r) return;
   const { url, title, desc } = sharePayload(kind);
-  const ok = await kakaoSend({ title, description: desc, imageUrl: ogImageFor(location.origin, r.type.id, LANG), url, buttonTitle: tr('share.kakao_btn') });
+  const ok = await kakaoSend({ title, description: desc, imageUrl: ogImageFor(publicOrigin(), r.type.id, LANG), url, buttonTitle: tr('share.kakao_btn') });
   if (ok) { track('share_done', { src, method: 'kakao' }); return; }
   await shareNative(src, kind);   // SDK 로드/공유 실패 시 대체
 }
