@@ -12,6 +12,8 @@
 
 import { ADFIT_UNIT, ADFIT_WIDTH, ADFIT_HEIGHT, mountAdfit, wantPreview } from './adfit.js';
 import { t, isKo } from './i18n/runtime.js';
+import { loadSiteConfig } from './site-config.js';
+import { COUPANG_DISCLOSURE as LUCKY_DISC, LUCKY_ITEMS_BY_FOX } from './coupang-lucky-items.js';
 
 // 카카오 애드핏·쿠팡 파트너스·토스/카카오페이 후원은 한국 전용이라 한국어 페이지에서만 쓴다 (값은 그대로, 외국어 페이지에서는 숨김).
 
@@ -241,8 +243,67 @@ function mountDonate() {
   root.appendChild(a);
 }
 
-export function mountMonetize(result) {
+function mountCoupangLucky(result, coupangFlag) {
+  const root = document.getElementById('r-coupang-lucky');
+  if (!root) return;
+  if (!isKo) {
+    showSlot(root, false);
+    return;
+  }
+  if (!coupangFlag && !wantPreview()) {
+    showSlot(root, false);
+    return;
+  }
+  const tid = result?.type?.id;
+  const items = (LUCKY_ITEMS_BY_FOX[tid] || []).filter((it) => it && isFilled(it.url) && it.name).slice(0, 3);
+  const preview = !items.length && wantPreview();
+  if (!items.length && !preview) {
+    showSlot(root, false);
+    return;
+  }
+  root.replaceChildren();
+  showSlot(root, true);
+
+  const card = document.createElement('div');
+  card.className = 'coupang-lucky-card';
+  const kicker = document.createElement('p');
+  kicker.className = 'coupang-kicker';
+  kicker.textContent = t('ads.coupang_lucky_title');
+  card.appendChild(kicker);
+
+  const ul = document.createElement('ul');
+  ul.className = 'coupang-lucky-list';
+  const list = preview
+    ? [t('ads.coupang_lucky_preview'), t('ads.coupang_lucky_preview2')]
+    : items.map((it) => it.name);
+  for (const name of list) {
+    const li = document.createElement('li');
+    if (preview) {
+      li.textContent = name;
+    } else {
+      const hit = items.find((x) => x.name === name);
+      const a = document.createElement('a');
+      a.href = hit.url;
+      a.target = '_blank';
+      a.rel = 'sponsored noopener';
+      a.textContent = hit.name;
+      li.appendChild(a);
+    }
+    ul.appendChild(li);
+  }
+  card.appendChild(ul);
+
+  const disc = document.createElement('p');
+  disc.className = 'coupang-disc';
+  disc.textContent = LUCKY_DISC;
+  card.appendChild(disc);
+  root.appendChild(card);
+}
+
+export async function mountMonetize(result) {
+  const cfg = await loadSiteConfig();
   mountDonate();
   mountAdSlot();
-  mountCoupang(result);
+  if (!cfg.coupangLucky) mountCoupang(result);
+  mountCoupangLucky(result, cfg.coupangLucky);
 }

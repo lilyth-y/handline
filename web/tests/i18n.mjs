@@ -19,7 +19,7 @@ const check = (n, ok, extra) => { results[n] = { ok: !!ok, ...(extra || {}) }; }
 const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/;
 const hangulIn = (s) => (String(s).match(/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]+/g) || []).slice(0, 5);
 const NON_KO = LANG_IDS.filter((l) => l !== 'ko');
-const KO_ONLY = /^(priv\.(coupang|donate)\.|ads\.coupang_|donate\.)/;
+const KO_ONLY = /^(priv\.(coupang|donate)\.|ads\.coupang_|donate\.|paid\.|foot\.business_html)/;
 
 // ---------- 1. 정적 ----------
 const D = {}, C = {};

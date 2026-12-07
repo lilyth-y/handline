@@ -12,6 +12,7 @@ import './ref.js';   // ?ref= 를 세션에 기억 (익명 수집 행에 같이 
 import { luckEvidence, measuredRows, lineName } from './evidence.js';
 import { collectEnabled, setCollectEnabled, sendFeatures } from './collect.js';
 import { mountMonetize } from './monetize.js';
+import { mountPaidUpsell } from './paid-reading.js';
 import { shareLink, ogImageFor, track, kakaoEnabled, kakaoSend, warmKakao } from './share.js';
 import { LINES, lineName as cmpLineName, LINE_COLOR, buildProfile, encodeLines, decodeLines, describeLine, compareProfiles, mateOf } from './compare.js';
 
@@ -216,6 +217,7 @@ function renderResult(canvas, feat, res) {
   shareHook(res);
   friendLine();
   mountMonetize(res);
+  mountPaidUpsell(state);
 }
 function shareHook(res) {
   const mate = mateOf(res.type.id);

@@ -161,6 +161,32 @@ body.has-sticky .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .friend .pct{font-size:20px}
 .friend .muted{font-size:11.5px}
 
+/* ---- paid reading & coupang lucky items ---- */
+.paid-slot{margin:14px 0 6px;width:100%}
+.paid-upsell{text-align:left;border-color:#f3cc6b88;background:linear-gradient(165deg,#f3cc6b18,#b9a7ff10)}
+.paid-kicker{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--gold)}
+.paid-title{margin:0 0 8px;font-size:17px}
+.paid-desc{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--lav2)}
+.paid-bullets{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.55;color:var(--lav2)}
+.paid-price{margin:0 0 10px;font-size:20px;color:var(--gold)}
+.paid-legal{margin:10px 0 0;font-size:11.5px;line-height:1.45}
+.coupang-lucky-slot{margin-top:8px}
+.coupang-lucky-list{margin:8px 0 0;padding-left:18px;text-align:left;font-size:14px;line-height:1.55}
+.coupang-lucky-list a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.site-foot-business{margin:8px 0 0;max-width:36em;margin-left:auto;margin-right:auto;line-height:1.45}
+.site-foot-business .placeholder{color:var(--gold);font-weight:600}
+.modal{position:fixed;inset:0;z-index:20;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.modal.hidden{display:none!important}
+.modal-card{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:var(--navy2);border:1px solid #b9a7ff44;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.modal-close{float:right;border:0;background:transparent;color:var(--lav2);font-size:24px;line-height:1;cursor:pointer}
+.paid-reading{text-align:left}
+.paid-reading h2{margin:0 0 10px;font-size:18px}
+.paid-overview{margin:0 0 14px;line-height:1.6}
+.paid-sec{margin:0 0 16px;padding-top:12px;border-top:1px solid #b9a7ff22}
+.paid-sec h3{margin:0 0 6px;font-size:16px}
+.paid-stars{color:var(--gold);font-size:13px}
+.paid-foot{margin-top:14px}
+
 /* ---- simple UI: 짧은 글, 접어 둔 근거, 넉넉한 여백 ---- */
 .lead{margin:6px 0 16px;font-size:15.5px;line-height:1.6;color:var(--lav2)}
 .lead.left{text-align:left;width:100%;margin:2px 0 14px}

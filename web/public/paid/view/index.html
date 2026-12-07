@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>심층 풀이 보기 · 호아 도사</title>
+<link rel="icon" href="/img/icon-192.png">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="site-page">
+<div class="site-app"><div class="stars-bg"></div>
+<article class="site-article card">
+  <p class="crumb"><a href="/">호아 도사</a> · 심층 풀이</p>
+  <h1>심층 풀이</h1>
+  <p class="fine">주문번호를 입력하면 결제한 풀이를 다시 볼 수 있어요.</p>
+  <label>주문번호 <input id="oid" type="text" class="btn ghost" style="width:100%;margin:8px 0" placeholder="hoa_…"></label>
+  <button type="button" class="btn primary" id="btn-open">열기</button>
+  <p id="msg" class="fine"></p>
+  <div id="body"></div>
+</article></div>
+<script type="module">
+const p = new URLSearchParams(location.search);
+if (p.get('orderId')) document.getElementById('oid').value = p.get('orderId');
+document.getElementById('btn-open').addEventListener('click', async () => {
+  const orderId = document.getElementById('oid').value.trim();
+  const msg = document.getElementById('msg');
+  const body = document.getElementById('body');
+  msg.textContent = '';
+  body.innerHTML = '';
+  if (!orderId) { msg.textContent = '주문번호를 입력해 주세요.'; return; }
+  const r = await fetch('/api/paid/reading?orderId=' + encodeURIComponent(orderId));
+  const data = await r.json();
+  if (!r.ok) { msg.textContent = data.error === 'not_paid' ? '아직 결제가 확인되지 않았어요.' : (data.error || '불러오지 못했어요'); return; }
+  body.innerHTML = data.html || '';
+});
+if (p.get('orderId')) document.getElementById('btn-open').click();
+</script>
+</body>
+</html>
