@@ -47,6 +47,8 @@ export default {
   "paid.pay_btn": "결제하기",
   "paid.error": "결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.",
   "paid.preview_only": "미리보기 모드예요. 결제를 쓰려면 ENABLE_PAID_READING 과 토스 키를 설정해 주세요.",
+  "paid.app_unavailable": "앱에서는 상세 풀이 결제를 아직 지원하지 않아요. 곧 찾아올게요!",
+  "ads.sponsored_label": "광고",
   "foot.business_html": "사업자: mbox solutions(법인) · 사업자등록번호: <span class=\"placeholder\">[사업자등록번호를 입력하세요]</span> · 통신판매업: <span class=\"placeholder\">[통신판매업 신고번호를 입력하세요]</span> · 주소: <span class=\"placeholder\">[사업장 주소를 입력하세요]</span>",
   "consent.foot_html": "📊 익명 통계 제공 <b class=\"collect-state\"></b> · <a href=\"#\" class=\"link\" data-privacy>안내·끄기</a>",
   "cmp.eyebrow": "🤝 친구와 손금 비교",

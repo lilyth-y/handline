@@ -29,6 +29,29 @@ Edit `public/js/coupang-lucky-items.js` — set `url` on each product placeholde
 
 - Paid upsell UI: `/?paid_preview=1` on Korean home after a result.
 - Coupang lucky block: `?adpreview=1` (same as ad slots).
+- **Play app (TWA) simulation:** `?twa_preview=1` — behaves like the Android app shell (`kr.mboxsol.hoadosa`) for policy testing. Combine with `paid_preview=1` and `adpreview=1` to preview monetization slots without enabling env flags.
+
+## Google Play app (TWA) — stage 1
+
+The Android app wraps `hoadosa.com` as a Trusted Web Activity. **Google Play requires Play Billing for digital goods sold inside the app**, so Toss Payments checkout must not run in that shell.
+
+Client module: `public/js/app-context.js` exports `isInPlayApp()`. Detection uses, in order:
+
+1. `?twa_preview=1` (QA only; does not persist)
+2. `sessionStorage` / `localStorage` flag after a real in-app signal (survives in-app navigation)
+3. `document.referrer` starting with `android-app://kr.mboxsol.hoadosa`
+4. Query fallback: `?src=twa` or `utm_source=twa` (also `play_app`) if the TWA `start_url` adds tracking params
+5. `display-mode: standalone` when the referrer is the Android app
+
+When `isInPlayApp()` is true:
+
+- The paid upsell (`#r-paid-upsell`) is hidden; the Toss widget script is never loaded.
+- `/paid/success/` and `/paid/fail/` show a short notice instead of checkout. `/paid/view/?orderId=` remains available for already-purchased readings.
+- `POST /api/paid/create-order` rejects requests with header `X-Hoa-Play-App: 1` or body `in_play_app: true` (`403 play_app_checkout_blocked`).
+
+Coupang Partners lucky items (`ENABLE_COUPANG_LUCKY_ITEMS`) **may** still show in the app when enabled, with the partners disclosure and a visible **광고** label; links open externally (`target="_blank"` `rel="sponsored noopener"`).
+
+**Stage 2 (not implemented):** in-app paid detailed reading via Google Play Billing / Digital Goods API.
 
 ## Owner checklist (manual)
 

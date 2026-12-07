@@ -135,6 +135,7 @@ export default {
   "card.cmp_fun": "純屬娛樂的速配度",
   "card.cmp_cta": "你也來比比看 👉 {host}",
   "ads.label": "廣告",
+  "ads.sponsored_label": "廣告",
   "ads.preview": "廣告版位（{w}×{h}）",
   "cmp.zone.0": "無名指那側",
   "cmp.zone.1": "中指那側",

@@ -135,6 +135,7 @@ export default {
   "card.cmp_fun": "お楽しみの相性占い",
   "card.cmp_cta": "あなたも比べてみて 👉 {host}",
   "ads.label": "広告",
+  "ads.sponsored_label": "広告",
   "ads.preview": "広告スペース（{w}×{h}）",
   "cmp.zone.0": "薬指のほう",
   "cmp.zone.1": "中指のほう",

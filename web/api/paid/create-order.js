@@ -21,6 +21,12 @@ function validateSnapshot(snap) {
   return null;
 }
 
+function isPlayAppRequest(req, body) {
+  const h = req.headers['x-hoa-play-app'] || req.headers['X-Hoa-Play-App'];
+  if (h === '1' || h === 'true') return true;
+  return Boolean(body?.in_play_app);
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
@@ -31,6 +37,10 @@ export default async function handler(req, res) {
     body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
   } catch {
     return json(res, 400, { error: 'invalid_json' });
+  }
+
+  if (isPlayAppRequest(req, body)) {
+    return json(res, 403, { error: 'play_app_checkout_blocked' });
   }
 
   const err = validateSnapshot(body?.analysis_snapshot);

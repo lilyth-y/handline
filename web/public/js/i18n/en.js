@@ -135,6 +135,7 @@ export default {
   "card.cmp_fun": "Just for fun",
   "card.cmp_cta": "Try it with a friend 👉 {host}",
   "ads.label": "Ad",
+  "ads.sponsored_label": "Ad",
   "ads.preview": "Ad placeholder ({w}×{h})",
   "cmp.zone.0": "toward the ring finger",
   "cmp.zone.1": "toward the middle finger",

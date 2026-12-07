@@ -12,9 +12,16 @@
 <body class="site-page">
 <div class="site-app"><div class="stars-bg"></div>
 <article class="site-article card">
-  <h1>결제가 완료되지 않았어요</h1>
-  <p class="fine">다시 시도하시려면 손금 결과 화면에서 심층 풀이를 선택해 주세요.</p>
+  <h1 id="paid-fail-title">결제가 완료되지 않았어요</h1>
+  <p class="fine" id="paid-fail-msg">다시 시도하시려면 손금 결과 화면에서 심층 풀이를 선택해 주세요.</p>
   <p><a class="btn primary" href="/">홈으로</a></p>
 </article></div>
+<script type="module">
+import { shouldBlockPaidCheckout, paidAppUnavailableText } from '/js/paid-in-app-notice.js';
+if (shouldBlockPaidCheckout()) {
+  document.getElementById('paid-fail-title').textContent = '심층 풀이';
+  document.getElementById('paid-fail-msg').textContent = paidAppUnavailableText();
+}
+</script>
 </body>
 </html>
