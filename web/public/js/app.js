@@ -13,6 +13,7 @@ import { luckEvidence, measuredRows, lineName } from './evidence.js';
 import { collectEnabled, setCollectEnabled, sendFeatures } from './collect.js';
 import { mountMonetize } from './monetize.js';
 import { mountPaidUpsell } from './paid-reading.js';
+import { mountPaidInterest } from './paid-interest.js';
 import { shareLink, ogImageFor, track, kakaoEnabled, kakaoSend, warmKakao } from './share.js';
 import { LINES, lineName as cmpLineName, LINE_COLOR, buildProfile, encodeLines, decodeLines, describeLine, compareProfiles, mateOf } from './compare.js';
 
@@ -218,6 +219,7 @@ function renderResult(canvas, feat, res) {
   friendLine();
   mountMonetize(res);
   mountPaidUpsell(state);
+  mountPaidInterest(state);
 }
 function shareHook(res) {
   const mate = mateOf(res.type.id);

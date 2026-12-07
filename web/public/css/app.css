@@ -164,6 +164,10 @@ body.has-sticky .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 /* ---- paid reading & coupang lucky items ---- */
 .paid-slot{margin:14px 0 6px;width:100%}
 .paid-upsell{text-align:left;border-color:#f3cc6b88;background:linear-gradient(165deg,#f3cc6b18,#b9a7ff10)}
+.paid-interest{text-align:left;border-color:#b9a7ff44;background:linear-gradient(165deg,#ffffff08,#b9a7ff0c);padding:14px 16px}
+.paid-interest-body{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--lav2)}
+.paid-interest-btn{margin:0;font-size:15px;padding:12px}
+.paid-interest-thanks{margin:0;font-size:14px;line-height:1.55;color:var(--gold);font-weight:600}
 .paid-kicker{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--gold)}
 .paid-title{margin:0 0 8px;font-size:17px}
 .paid-desc{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--lav2)}
