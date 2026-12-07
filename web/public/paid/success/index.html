@@ -22,8 +22,14 @@
   </article>
 </div>
 <script type="module">
+import { shouldBlockPaidCheckout, paidAppUnavailableText } from '/js/paid-in-app-notice.js';
+
 const st = document.getElementById('paid-status');
 const body = document.getElementById('paid-body');
+if (shouldBlockPaidCheckout()) {
+  document.querySelector('h1').textContent = '심층 풀이';
+  st.textContent = paidAppUnavailableText();
+} else {
 const p = new URLSearchParams(location.search);
 const orderId = p.get('orderId');
 const paymentKey = p.get('paymentKey');
@@ -47,6 +53,7 @@ if (!orderId || !paymentKey || amount == null) {
   } catch (e) {
     st.textContent = '결제 확인에 실패했어요: ' + (e.message || e);
   }
+}
 }
 </script>
 </body>

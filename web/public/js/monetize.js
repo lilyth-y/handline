@@ -266,10 +266,17 @@ function mountCoupangLucky(result, coupangFlag) {
 
   const card = document.createElement('div');
   card.className = 'coupang-lucky-card';
+  const head = document.createElement('div');
+  head.className = 'coupang-lucky-head';
   const kicker = document.createElement('p');
   kicker.className = 'coupang-kicker';
   kicker.textContent = t('ads.coupang_lucky_title');
-  card.appendChild(kicker);
+  head.appendChild(kicker);
+  const adBadge = document.createElement('span');
+  adBadge.className = 'coupang-ad-badge';
+  adBadge.textContent = t.has('ads.sponsored_label') ? t('ads.sponsored_label') : 'Ad';
+  head.appendChild(adBadge);
+  card.appendChild(head);
 
   const ul = document.createElement('ul');
   ul.className = 'coupang-lucky-list';

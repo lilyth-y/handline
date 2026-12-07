@@ -4,6 +4,7 @@ import { buildRow } from './collect.js';
 import { loadSiteConfig, wantPaidPreview } from './site-config.js';
 import { isKo, t } from './i18n/runtime.js';
 import { TYPE_EMOJI } from './copy.js';
+import { isInPlayApp, playAppClientMarkers } from './app-context.js';
 
 let tossScriptPromise = null;
 
@@ -27,6 +28,11 @@ function upsellRoot() {
 export async function mountPaidUpsell(state) {
   const root = upsellRoot();
   if (!root || !state?.result) return;
+  if (isInPlayApp()) {
+    root.hidden = true;
+    root.replaceChildren();
+    return;
+  }
   if (!isKo) {
     root.hidden = true;
     root.replaceChildren();
@@ -85,16 +91,20 @@ export async function mountPaidUpsell(state) {
 }
 
 async function startCheckout({ feat, res, cfg, amount }) {
+  if (isInPlayApp()) return;
+
   const snapshot = buildRow(feat, res);
   delete snapshot.is_test;
   snapshot.stars = Object.fromEntries(Object.entries(res.lucks).map(([k, v]) => [k, v.stars]));
 
+  const markers = playAppClientMarkers();
   const cr = await fetch('/api/paid/create-order', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...markers.headers },
     body: JSON.stringify({
       analysis_snapshot: snapshot,
       is_test: new URLSearchParams(location.search).get('paid_test') === '1',
+      ...markers.bodyFields,
     }),
   });
   const data = await cr.json();
