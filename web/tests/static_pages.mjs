@@ -19,10 +19,12 @@ const relOf = (f) => '/' + path.relative(pub, f).replace(/index\.html$/, '').rep
 for (const f of pages) {
   const rel = relOf(f), html = fs.readFileSync(f, 'utf8');
   const isShare = /\/s\/[a-z]+\/$/.test(rel);
+  const isPaid = /^\/paid\//.test(rel);
+  const isLoose = isShare || isPaid;
   const get = (re) => (re.exec(html) || [])[1];
   const title = get(/<title>([^<]*)<\/title>/);
-  if (!title) bad(`${rel}: no <title>`); else if (!isShare && rel !== '/') { if (titles.has(title)) bad(`${rel}: duplicate title with ${titles.get(title)}`); titles.set(title, rel); }
-  if (!isShare) {
+  if (!title) bad(`${rel}: no <title>`); else if (!isLoose && rel !== '/') { if (titles.has(title)) bad(`${rel}: duplicate title with ${titles.get(title)}`); titles.set(title, rel); }
+  if (!isLoose) {
     if (!get(/<meta name="description" content="([^"]+)"/)) bad(`${rel}: no meta description`);
     if (!html.includes(`<link rel="canonical" href="${ORIGIN}${rel}">`)) bad(`${rel}: canonical`);
     for (const k of ['og:title', 'og:description', 'og:url', 'og:image']) if (!new RegExp(`<meta property="${k}" content="[^"]+"`).test(html)) bad(`${rel}: ${k}`);
@@ -44,7 +46,8 @@ const sm = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 for (const l of locs) { const p = l.replace(ORIGIN, ''); if (!exists(p)) bad(`sitemap: ${l} has no page`); if (/\/s\/[a-z]+\//.test(p)) bad(`sitemap: share landing ${l}`); }
 for (const m of sm.matchAll(/href="([^"]+)"/g)) if (!exists(m[1].replace(ORIGIN, ''))) bad(`sitemap alt: ${m[1]} has no page`);
-for (const f of pages) { const rel = relOf(f); if (/\/s\/[a-z]+\/$/.test(rel)) continue; if (!locs.includes(ORIGIN + rel)) bad(`${rel}: not in sitemap`); }
+for (const f of pages) { const rel = relOf(f); if (isLoosePath(rel)) continue; if (!locs.includes(ORIGIN + rel)) bad(`${rel}: not in sitemap`); }
+function isLoosePath(rel) { return /\/s\/[a-z]+\/$/.test(rel) || /^\/paid\//.test(rel); }
 // robots / ads.txt
 const robots = fs.readFileSync(path.join(pub, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) bad('robots.txt: sitemap line');

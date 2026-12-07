@@ -139,6 +139,7 @@ function footer(lang) {
     <a href="/terms/">${escText(t('nav.terms'))}</a>
   </nav>
   <p class="site-foot-copy">${escText(t('foot.copy'))}</p>
+  ${lang === 'ko' ? `<p class="site-foot-business fine">${t('foot.business_html')}</p>` : ''}
 </footer>`, lang);
 }
 function sitePage(lang, page, meta, article, { ogType = 'website', articleClass = '' } = {}) {
@@ -426,7 +427,7 @@ function homePage(lang) {
   const t = T[lang];
   const tpl = fs.readFileSync(path.join(root, 'i18n/index.body.html'), 'utf8');
   // 쿠팡·후원 슬롯은 한국어 페이지에만 둔다 (monetize.js 도 비한국어에서는 마운트하지 않는다).
-  const src = lang === 'ko' ? tpl : tpl.replace(/^.*(?:r-donate|r-coupang).*\n/gm, '');
+  const src = lang === 'ko' ? tpl : tpl.replace(/^.*(?:r-donate|r-coupang|r-paid-upsell).*\n/gm, '');
   const body = src.replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
     if (k === 'footer') return footer(lang).replace(/\n/g, '\n    ');
     if (k === 'lang_switch_top') return langSwitch(lang, '/', 'top');
