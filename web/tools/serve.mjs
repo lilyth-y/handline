@@ -25,6 +25,8 @@ const API_MAP = {
   '/api/paid/create-order': 'paid/create-order.js',
   '/api/paid/confirm': 'paid/confirm.js',
   '/api/paid/reading': 'paid/reading.js',
+  '/api/paid/cancel': 'paid/cancel.js',
+  '/api/paid/webhook': 'paid/webhook.js',
 };
 
 function readBody(req) {

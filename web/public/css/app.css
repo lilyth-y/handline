@@ -180,7 +180,12 @@ body.has-sticky .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 .coupang-ad-badge{flex-shrink:0;font-size:11px;font-weight:600;line-height:1;padding:3px 6px;border-radius:4px;border:1px solid #ffffff33;color:#ffffffaa;background:#00000022}
 .coupang-lucky-list{margin:8px 0 0;padding-left:18px;text-align:left;font-size:14px;line-height:1.55}
 .coupang-lucky-list a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
-.site-foot-business{margin:8px 0 0;max-width:36em;margin-left:auto;margin-right:auto;line-height:1.45}
+.site-foot-business{margin:8px 0 0;max-width:42em;margin-left:auto;margin-right:auto;line-height:1.45;display:none}
+html.show-business-info .site-foot-business,.site-foot-business:not([hidden]){display:block}
+.paid-consent{margin:12px 0;font-size:.9rem;line-height:1.45}
+.paid-consent label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.paid-consent input{margin-top:3px;flex-shrink:0}
+.paid-consent a{font-weight:600}
 .site-foot-business .placeholder{color:var(--gold);font-weight:600}
 .modal{position:fixed;inset:0;z-index:20;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .modal.hidden{display:none!important}
