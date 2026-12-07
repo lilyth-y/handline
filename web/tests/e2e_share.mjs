@@ -10,6 +10,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const KAKAO = 'Mozilla/5.0 (Linux; Android 14; SM-S918N Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.102 Mobile Safari/537.36;KAKAOTALK 2410530';
 const results = {}, errors = [];
 const check = (n, ok, extra) => { results[n] = { ok: !!ok, ...(extra || {}) }; };
+const withoutPaidInterestPosts = (urls) => urls.filter((u) => !u.includes('paid_interest_events'));
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const mk = async (ua, init) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: ua, locale: 'ko-KR', permissions: ['clipboard-read', 'clipboard-write'] });
@@ -140,7 +141,7 @@ await C.screenshot({ path: OUT + 'result_after_compare.png' });
 await C.click('#r-friend'); check('friend_button_reopens_compare', await C.locator('#s-compare.active').count() === 1);
 const evC = await C.evaluate(() => window.__track.map((e) => e.name));
 check('compare_tracking', ['share_landing_view', 'share_landing', 'compare_view', 'share_click', 'share_done', 'compare_card_click', 'compare_reopen'].every((n) => evC.includes(n)), { evC });
-check('no_supabase_writes', C.__posts.length === 0 && A.__posts.length === 0);
+check('no_supabase_writes', withoutPaidInterestPosts(C.__posts).length === 0 && withoutPaidInterestPosts(A.__posts).length === 0);
 
 // E. third person opens the pair link: both foxes + score in the teaser, then compares with the sender
 const E = await mk(KAKAO);

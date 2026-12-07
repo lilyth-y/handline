@@ -20,6 +20,8 @@ const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/;
 const hangulIn = (s) => (String(s).match(/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]+/g) || []).slice(0, 5);
 const NON_KO = LANG_IDS.filter((l) => l !== 'ko');
 const KO_ONLY = /^(priv\.(coupang|donate)\.|ads\.coupang_|donate\.|paid\.|foot\.business_html)/;
+/** Demand-test analytics only; i18n runs with collect off. */
+const withoutPaidInterestPosts = (urls) => urls.filter((u) => !u.includes('paid_interest_events'));
 
 // ---------- 1. 정적 ----------
 const D = {}, C = {};
@@ -174,7 +176,7 @@ for (const lang of LANG_IDS) {
   const ct = await A.evaluate(() => window.__canvasText.join(' | '));
   check(tag('story_card_text_language'), ct.length > 20 && (ko ? HANGUL.test(ct) : !HANGUL.test(ct)), { text: ct.slice(0, 160), hangul: hangulIn(ct) });
   check(tag('story_card_link_prefix'), ko ? true : /hoadosa\.com\//.test(ct) && (lang === 'ko' || ct.includes(pre.slice(1))), { text: ct.slice(-60) });
-  check(tag('no_supabase_writes'), A.__posts.length === 0);
+  check(tag('no_supabase_writes'), withoutPaidInterestPosts(A.__posts).length === 0);
 
   // 친구가 공유 링크를 연다 → 앱 안내 → 비교 화면
   const C = await mk(lang);
@@ -201,7 +203,7 @@ for (const lang of LANG_IDS) {
   await C.waitForSelector('#card-modal:not(.hidden)', { timeout: 20000 });
   const cct = await C.evaluate(() => window.__canvasText.join(' | '));
   check(tag('compare_card_text_language'), cct.length > 15 && (ko ? HANGUL.test(cct) : !HANGUL.test(cct)), { text: cct.slice(0, 160), hangul: hangulIn(cct) });
-  check(tag('no_supabase_writes_friend'), C.__posts.length === 0);
+  check(tag('no_supabase_writes_friend'), withoutPaidInterestPosts(C.__posts).length === 0);
   await A.context().close(); await C.context().close();
 }
 

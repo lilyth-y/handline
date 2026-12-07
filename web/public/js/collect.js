@@ -28,6 +28,11 @@ function testMode() {
     return sessionStorage.getItem('hoa_collect_test') === '1';
   } catch { return false; }
 }
+
+/** Same flag as palm_features is_test (?collect_test=1 session). */
+export function collectTestMode() {
+  return testMode();
+}
 function clientHint() {
   const ua = navigator.userAgent || '';
   if (/KAKAOTALK/i.test(ua)) return 'kakao';

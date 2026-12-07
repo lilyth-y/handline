@@ -21,6 +21,45 @@ See `env.monetization.example`. Summary:
 
 Run SQL in `supabase/migrations/20261207_paid_readings.sql` on the Supabase project (not applied automatically).
 
+### Paid reading demand test (Dec 7–21, 2026 KST)
+
+Migration: `supabase/migrations/20261207_paid_interest.sql` → table `paid_interest_events` (anon INSERT only).
+
+While `ENABLE_PAID_READING` is **off**, the result screen shows a small “notify me at launch” card (no payment, no email). Events: `impression` (once per browser per KST day), `click` (once per browser via `localStorage`). `is_test=true` when `?test=1` or the same session flag as `palm_features` (`?collect_test=1`).
+
+Daily readout (production rows only):
+
+```sql
+-- Replace the date with the KST day you care about (events stored in UTC; filter with KST bounds).
+with bounds as (
+  select
+    (timestamptz '2026-12-07 00:00:00+09') as day_start,
+    (timestamptz '2026-12-08 00:00:00+09') as day_end
+),
+filtered as (
+  select *
+  from public.paid_interest_events e, bounds b
+  where e.is_test is false
+    and e.created_at >= b.day_start
+    and e.created_at < b.day_end
+)
+select
+  (select count(*) from filtered where event = 'impression') as impressions,
+  (select count(*) from filtered where event = 'click') as clicks,
+  (select count(distinct anon_id) from filtered where event = 'click') as unique_clickers,
+  round(
+    100.0 * (select count(*) from filtered where event = 'click')
+    / nullif((select count(*) from filtered where event = 'impression'), 0),
+    2
+  ) as click_rate_pct;
+
+-- Splits (same day filter):
+select in_play_app, lang, event, count(*) as n
+from filtered
+group by 1, 2, 3
+order by 1, 2, 3;
+```
+
 ## Coupang links
 
 Edit `public/js/coupang-lucky-items.js` — set `url` on each product placeholder.
