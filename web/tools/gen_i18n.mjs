@@ -137,9 +137,9 @@ function footer(lang) {
     ${EXTRA[lang] ? `<a href="/faq/">${escText(EXTRA[lang].labels.faq)}</a>\n    ` : ''}<a href="/about/">${escText(t('nav.about'))}</a>
     <a href="/privacy/">${escText(t('nav.privacy'))}</a>
     <a href="/terms/">${escText(t('nav.terms'))}</a>
-  </nav>
+    ${lang === 'ko' ? '<a href="/refund/">환불정책</a>\n    ' : ''}</nav>
   <p class="site-foot-copy">${escText(t('foot.copy'))}</p>
-  ${lang === 'ko' ? `<p class="site-foot-business fine">${t('foot.business_html')}</p>` : ''}
+  ${lang === 'ko' ? '<p class="site-foot-business fine" hidden></p>' : ''}
 </footer>`, lang);
 }
 function sitePage(lang, page, meta, article, { ogType = 'website', articleClass = '' } = {}) {
@@ -170,7 +170,7 @@ ${footer(lang)}
 
 </div>
 <script defer src="/js/langbar.js"></script>
-</body>
+${lang === 'ko' ? '<script type="module" src="/js/business-footer.js"></script>\n' : ''}</body>
 </html>
 `;
 }

@@ -49,7 +49,8 @@ export async function mountPaidUpsell(state) {
 
   const res = state.result.res;
   const feat = state.result.feat;
-  const amount = cfg.paidAmountKrw || 2900;
+  const amount = cfg.paidAmountKrw || 3900;
+  const productId = cfg.productId || 'detailed_reading';
   const fox = `${TYPE_EMOJI[res.type.id] || '🦊'} ${res.type.name || ''}`.trim();
 
   root.replaceChildren();
@@ -80,7 +81,7 @@ export async function mountPaidUpsell(state) {
     }
     btn.disabled = true;
     try {
-      await startCheckout({ feat, res, cfg, amount });
+      await startCheckout({ feat, res, cfg, amount, productId });
     } catch (e) {
       console.error(e);
       alert(t('paid.error'));
@@ -90,7 +91,17 @@ export async function mountPaidUpsell(state) {
   });
 }
 
-async function startCheckout({ feat, res, cfg, amount }) {
+function idempotencyKey() {
+  try {
+    const k = `hoa_paid_idem_${Date.now()}`;
+    sessionStorage.setItem('hoa_paid_checkout_idem', k);
+    return sessionStorage.getItem('hoa_paid_checkout_idem') || k;
+  } catch {
+    return `hoa_paid_idem_${Date.now()}`;
+  }
+}
+
+async function startCheckout({ feat, res, cfg, amount, productId }) {
   if (isInPlayApp()) return;
 
   const snapshot = buildRow(feat, res);
@@ -100,8 +111,13 @@ async function startCheckout({ feat, res, cfg, amount }) {
   const markers = playAppClientMarkers();
   const cr = await fetch('/api/paid/create-order', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...markers.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      'Idempotency-Key': idempotencyKey(),
+      ...markers.headers,
+    },
     body: JSON.stringify({
+      product_id: productId,
       analysis_snapshot: snapshot,
       is_test: new URLSearchParams(location.search).get('paid_test') === '1',
       ...markers.bodyFields,
@@ -112,11 +128,13 @@ async function startCheckout({ feat, res, cfg, amount }) {
 
   const clientKey = cfg.tossClientKey;
   if (!clientKey) throw new Error('no_client_key');
+  const payAmount = Number(data.amount);
+  if (!Number.isFinite(payAmount) || payAmount <= 0) throw new Error('invalid_amount');
 
   const TossPayments = await loadTossSdk();
   const anon = TossPayments.ANONYMOUS || 'ANONYMOUS';
   const widgets = TossPayments(clientKey).widgets({ customerKey: anon });
-  await widgets.setAmount({ currency: 'KRW', value: amount });
+  await widgets.setAmount({ currency: 'KRW', value: payAmount });
 
   let modal = document.getElementById('paid-checkout-modal');
   if (!modal) {
@@ -129,6 +147,12 @@ async function startCheckout({ feat, res, cfg, amount }) {
         <h3>${t('paid.checkout_title')}</h3>
         <div id="paid-toss-methods"></div>
         <div id="paid-toss-agreement"></div>
+        <div class="paid-consent">
+          <label>
+            <input type="checkbox" id="paid-digital-consent" required>
+            <span>${t('paid.consent_html')}</span>
+          </label>
+        </div>
         <button type="button" class="btn primary" id="paid-toss-pay">${t('paid.pay_btn')}</button>
       </div>`;
     document.body.appendChild(modal);
@@ -141,7 +165,12 @@ async function startCheckout({ feat, res, cfg, amount }) {
   modal.classList.remove('hidden');
 
   const payBtn = modal.querySelector('#paid-toss-pay');
+  const consent = modal.querySelector('#paid-digital-consent');
   const onPay = async () => {
+    if (consent && !consent.checked) {
+      alert(t('paid.consent_required'));
+      return;
+    }
     payBtn.disabled = true;
     try {
       await widgets.requestPayment({

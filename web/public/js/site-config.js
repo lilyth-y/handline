@@ -9,7 +9,17 @@ export async function loadSiteConfig() {
     if (!r.ok) throw new Error(String(r.status));
     cache = await r.json();
   } catch {
-    cache = { paidReading: false, coupangLucky: false, paidAmountKrw: null, tossClientKey: null };
+    cache = {
+      paidReading: false,
+      coupangLucky: false,
+      showBusinessInfo: false,
+      paidAmountKrw: null,
+      productId: 'detailed_reading',
+      products: [],
+      tossClientKey: null,
+      businessFooterHtml: null,
+      paymentsReady: false,
+    };
   }
   return cache;
 }
