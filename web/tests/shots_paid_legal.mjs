@@ -17,9 +17,9 @@ const mockConfig = JSON.stringify({
   paidReading: true,
   coupangLucky: false,
   showBusinessInfo: true,
-  paidAmountKrw: 3900,
+  paidAmountKrw: 2900,
   productId: 'detailed_reading',
-  products: [{ id: 'detailed_reading', orderName: '호아 도사 상세 손금 풀이', amountKrw: 3900 }],
+  products: [{ id: 'detailed_reading', orderName: '호아 도사 상세 손금 풀이', amountKrw: 2900 }],
   tossClientKey: 'test_ck_docs_only',
   paymentsReady: true,
   businessFooterHtml:
