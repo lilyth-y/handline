@@ -15,7 +15,8 @@ const CHECK = process.argv.includes('--check');
 const LASTMOD = '2026-11-19';
 const LASTMOD_NEW = '2026-12-09';   // 본문을 보강한 페이지(ko/en)
 const EXTRA_LANGS = ['ko', 'en'];   // i18n/extra.<lang>.mjs (애드센스 재심사용 보강 콘텐츠). ja/zh-tw 는 기존 그대로
-const ARTICLE_DATE = '2026-12-02';  // 심층 가이드 12편(i18n/articles.<lang>.mjs) 작성·수정일
+const ARTICLE_DATE = '2026-12-02';  // 심층 가이드 12편 최초 작성일
+const ARTICLE_UPDATED = '2026-12-09'; // 타이틀·CTA 갱신일 (dateModified)
 
 const TYPE_IDS = RULES.types.map((x) => x.id);
 const GUIDE_LINES = [['life', '🌿', 'life'], ['head', '⭐', 'head'], ['heart', '💕', 'heart'], ['fate', '🏆', 'fate']];
@@ -53,13 +54,18 @@ function webAppLd(lang) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };
 }
-function articleLd(lang, page, { title, desc, date }) {
+function articleLd(lang, page, { title, desc, date, dateModified }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
     description: desc,
-    ...(date ? { inLanguage: LANGS[lang].html, datePublished: date, dateModified: date, image: `${ORIGIN}/img/og.jpg` } : {}),
+    ...(date ? {
+      inLanguage: LANGS[lang].html,
+      datePublished: date,
+      dateModified: dateModified || date,
+      image: `${ORIGIN}/img/og.jpg`,
+    } : {}),
     author: { '@type': 'Organization', name: 'mbox solutions' },
     publisher: { '@type': 'Organization', name: T[lang]('brand.title') },
     mainEntityOfPage: `${ORIGIN}${pathFor(lang, page)}`,
@@ -265,9 +271,9 @@ function articlePage(lang, slug) {
   const toc = a.sections.map(([id, h]) => `<li><a href="#${id}">${h.replace(/<[^>]+>/g, '')}</a></li>`).join('');
   const secs = a.sections.map(([id, h, ps]) => `<h2 id="${id}">${h}</h2>\n    ${ps.map((p) => (p.startsWith('<') ? p : `<p>${p}</p>`)).join('\n    ')}`).join('\n    ');
   if (a.related.length < 3 || a.related.length > 4 || a.related.includes(slug)) throw new Error(`article ${slug}: related must be 3~4 other guides`);
-  return { title: a.title, desc: a.desc, date: ARTICLE_DATE, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(a.crumb))}
+  return { title: a.title, desc: a.desc, date: ARTICLE_DATE, dateModified: ARTICLE_UPDATED, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(a.crumb))}
     <h1>${a.h1}</h1>
-    <p class="post-meta">${escText(al.published)} <time datetime="${ARTICLE_DATE}">${ARTICLE_DATE}</time> · ${escText(al.updated)} <time datetime="${ARTICLE_DATE}">${ARTICLE_DATE}</time> · mbox solutions</p>
+    <p class="post-meta">${escText(al.published)} <time datetime="${ARTICLE_DATE}">${ARTICLE_DATE}</time> · ${escText(al.updated)} <time datetime="${ARTICLE_UPDATED}">${ARTICLE_UPDATED}</time> · mbox solutions</p>
     <p class="bubble">${a.bubble}</p>
     <p class="lead">${a.lead}</p>
     <aside class="note"><b>${escText(al.note_h)}</b> ${a.note}</aside>
