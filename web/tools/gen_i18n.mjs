@@ -13,7 +13,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const CHECK = process.argv.includes('--check');
 const LASTMOD = '2026-11-19';
-const LASTMOD_NEW = '2026-12-02';   // 본문을 보강한 페이지(ko/en)
+const LASTMOD_NEW = '2026-12-09';   // 본문을 보강한 페이지(ko/en)
 const EXTRA_LANGS = ['ko', 'en'];   // i18n/extra.<lang>.mjs (애드센스 재심사용 보강 콘텐츠). ja/zh-tw 는 기존 그대로
 const ARTICLE_DATE = '2026-12-02';  // 심층 가이드 12편(i18n/articles.<lang>.mjs) 작성·수정일
 
