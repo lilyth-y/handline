@@ -108,8 +108,8 @@ export default {
   'm-line': {
    emo: 'Ⓜ️', card: 'The M on your palm: how to check it', small: 'How four lines form it · spotting illusions',
    crumb: 'M on the palm',
-   title: 'The Letter M on Your Palm: How to Check It and What It Really Means · Hoa the Fox Sage',
-   desc: 'Which lines form the letter M on a palm? How the life, head, heart and fate lines create an M, how to tell a real M from an optical illusion, the traditional meaning and the exaggerated claims.',
+   title: 'Letter M on Palm Meaning: How to Check Yours · Hoa',
+   desc: 'Letter M on your palm: which lines form it, how to tell a real M from an illusion, traditional meaning, and myths to ignore.',
    h1: 'Ⓜ️ The M on your palm: how to check it and what it means',
    bubble: 'Ho ho, no need to gasp at a letter written on your hand. First, let us see which roads meet to draw it.',
    lead: `"People with an M on their palm become rich." "An M means unusual intuition." You have probably seen claims like these on social media. The M is not a special line of its own. It is what you see when the four major lines happen to connect in a way that looks like the letter M. Once you know how it is built, you can tell for yourself whether your palm has a real M or just something that resembles one. This guide covers the structure, a step-by-step check, the traditional meaning and the claims that go too far.`,
