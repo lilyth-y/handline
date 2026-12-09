@@ -253,8 +253,8 @@ export default {
   'heart-line-love': {
    emo: '💕', card: 'Heart line shapes and love styles', small: 'Curved · straight · forked · where it ends',
    crumb: 'Heart line and love',
-   title: 'Heart Line Shapes and Love Styles: Curved, Straight, Forked and Where It Ends · Hoa the Fox Sage',
-   desc: 'How does traditional palmistry read relationship styles from the heart line: whether it curves or runs straight, which finger it ends under, and whether it forks? A comparison by type, with relationship tips.',
+   title: 'Heart Line Shape Meaning: Curved, Straight, Forked · Hoa',
+   desc: 'Heart line shape meaning—curved vs straight, where it ends, forks—and love-style hints from traditional palmistry. Fun comparison only.',
    h1: '💕 Heart line shapes and relationship styles',
    bubble: 'Ho ho, the path of the heart is carved at the very top of the palm. See whether it bends, runs straight, and where it stops.',
    lead: `The heart line starts below the little finger and crosses the upper palm. In traditional palmistry it represents how you express feelings, what you look for in love and friendship, and how you handle emotions. It is the first line people check when they are curious about love. Going one step beyond the <a class="link" href="/guide/heart/">heart line guide</a>, this article sorts heart lines by four criteria (curve, end point, forks, and depth and markings) and compares the relationship styles each suggests.`,
@@ -411,7 +411,7 @@ export default {
   'fate-line-changes': {
    emo: '🏆', card: 'When the fate line is missing or split', small: 'Career turning points · realistic reading',
    crumb: 'Fate line changes',
-   title: 'No Fate Line, Broken or Forked: Reading Career Turning Points Realistically · Hoa the Fox Sage',
+   title: 'No Fate Line? Broken or Forked Fate Line Meaning · Hoa',
    desc: 'What does it mean if your fate line is missing, broken or forked? What each starting point is said to mean, the traditional reading of career turning points, and a realistic way to take it.',
    h1: '🏆 When the fate line is missing or split',
    bubble: 'Ho ho, no visible fate line does not mean no road. Some who walk without a map travel the farthest.',

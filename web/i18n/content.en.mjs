@@ -53,8 +53,8 @@ export default {
    fine: FINE,
   },
   heart: {
-   title: `Heart Line | Palm Guide | Hoa the Fox Sage`,
-   desc: `Where the heart line sits, how traditional palmistry reads it, and how the Hoa the Fox Sage app looks at its length, curve, breaks and branches in a flat photo.`,
+   title: `Heart Line Meaning: Shape, Love Style & How to Find Yours · Hoa`,
+   desc: `Heart line meaning in palmistry—where it sits, curved vs straight, love style hints, and how to check yours in a photo. Fun reading only.`,
    h1: `💕 Heart Line`,
    bubble: `See that line running across under your fingers? That is where feelings come and go: the heart line.`,
    sections: [
@@ -70,11 +70,11 @@ export default {
      `Branches and curve are used when talking about connections and expression, and length and breaks when talking about depth of feeling and change. A ring covering the line or fingers curled too tightly can change where the end appears, so a photo with relaxed fingers and a brightly lit palm works best.`,
      `The result does not predict a partner or judge your personality. It translates the feelings flowing across your palm into the language of traditional palmistry, just for fun.`]],
    ],
-   fine: FINE,
+   fine: `Hoa the Fox Sage only looks at length, curvature, breaks and branches in a flat photo. Results are palm reading just for fun and never make claims about your health or your future. For curved vs straight love styles, continue in the <a class="link" href="/en/guide/heart-line-love/">heart line shapes guide</a>.`,
   },
   fate: {
-   title: `Fate Line | Palm Guide | Hoa the Fox Sage`,
-   desc: `Hands with and without a fate line, traditional readings, and how the Hoa the Fox Sage app looks at its presence, length, breaks and branches in a flat photo.`,
+   title: `Fate Line in Palm: Meaning If You Have One (or Don't) · Hoa`,
+   desc: `Fate line in palmistry—what it means when present, faint, broken, or missing. Check yours in a flat photo. Not a career prediction.`,
    h1: `🏆 Fate Line`,
    bubble: `If you see a vertical line rising from your wrist toward the middle finger, that is called the fate line. If you do not have one, nothing is strange at all, so do not be alarmed.`,
    sections: [
@@ -90,7 +90,7 @@ export default {
      `If the line is faint or overlaps creases, "present" and "absent" can flip depending on the photo. A photo where your wrist is not cut off and the whole palm is evenly lit helps the measurement. The fate line varies a lot from person to person, so not finding one is not a failure.`,
      `The app's career luck story is the result of setting this line's presence, length and relation to other lines against traditional rules. It is not a diagnosis for choosing a career, so please enjoy it only as a hint, just for fun.`]],
    ],
-   fine: FINE,
+   fine: `Hoa the Fox Sage only looks at length, curvature, breaks and branches in a flat photo. Results are palm reading just for fun and never make claims about your health or your future. For missing, broken, or forked lines, continue in the <a class="link" href="/en/guide/fate-line-changes/">fate line changes guide</a>.`,
   },
  },
  foxidx: {
