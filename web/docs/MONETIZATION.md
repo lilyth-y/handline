@@ -47,9 +47,9 @@ Server always sets amount from catalog; client-sent `amount` / `price` is reject
 
 ## Business disclosure
 
-Constants: `api/_lib/business-info.mjs` (`mailOrderReportNumber` placeholder `[신고번호]` until 통신판매업 신고 완료).
+Constants: `api/_lib/business-info.mjs` — 통신판매업 신고번호 **2026-경기오산-1107** (신고일 2026-12-08, 오산시청). Terms / static footer strings use the same number where placeholders existed; `businessVerifyUrl` remains `[사업자정보확인 링크]` until set.
 
-Footer HTML is injected client-side via `/js/business-footer.js` when `ENABLE_PAID_READING` or `SHOW_BUSINESS_INFO` is on.
+Footer HTML is injected client-side via `/js/business-footer.js` when `ENABLE_PAID_READING` or `SHOW_BUSINESS_INFO` is on (both default **off** — no env change in code-only PRs).
 
 ## Database
 
@@ -95,13 +95,28 @@ Edit `public/js/coupang-lucky-items.js` — set `url` on each product placeholde
 
 Unchanged: `isInPlayApp()` hides upsell; `create-order` returns `403 play_app_checkout_blocked`.
 
-## Go-live checklist
+## Pre-launch checklist (payments)
 
-1. Apply Supabase migrations (`paid_readings` + `product_id`).
-2. Toss live keys in Vercel; webhook URL optional → `https://hoadosa.com/api/paid/webhook`.
-3. Set `mailOrderReportNumber` + `businessVerifyUrl` in `business-info.mjs` (or future env-driven config).
-4. Set `ENABLE_PAID_READING=1` (and `SHOW_BUSINESS_INFO=1` if footer needed before paid).
-5. Legal review of `/terms/`, `/refund/`, consent copy.
+**Done (code / ops):**
+
+- [x] 통신판매업 신고번호 발급 및 `business-info.mjs`·약관 신고번호 placeholder 반영 (2026-경기오산-1107).
+
+**Owner / representative only (not agent):**
+
+- [ ] 토스페이먼츠 가맹점 가입·심사 및 라이브 키 발급.
+- [ ] Vercel **Pro** 플랜 업그레이드 — **유료 결제 오픈 직전**에만 (지금은 하지 않음).
+- [ ] 별도 승인 전까지 `ENABLE_PAID_READING` / `SHOW_BUSINESS_INFO` **켜지 않기** (기본값 유지).
+
+**Remaining before flipping flags:**
+
+1. Supabase: `paid_readings` + `product_id` migration 적용 여부 확인 (미적용 시 SQL editor에서 적용).
+2. Vercel env: Toss **live** `TOSS_CLIENT_KEY` / `TOSS_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_ORIGIN`, `PAID_REFUND_SECRET` 등 (`env.monetization.example` 참고). Webhook optional → `https://hoadosa.com/api/paid/webhook`.
+3. `businessVerifyUrl` in `business-info.mjs` — 국세청 사업자조회 등 실제 확인 링크 (선택·별도).
+4. 샌드박스/스테이징에서 **테스트 결제** 1회 이상 (아래 Toss test card checklist).
+5. 법무 검토: `/terms/`, `/refund/` 초안, 결제 전 동의 문구.
+6. 승인 후에만 `ENABLE_PAID_READING=1` (필요 시 `SHOW_BUSINESS_INFO=1`).
+
+`/refund/` 공개 여부 및 약관 내 유료·환불 조항 노출 방식은 기존과 동일하게 유지 (플래그 off 상태).
 
 ### Toss test card checklist (sandbox)
 
@@ -115,8 +130,9 @@ Unchanged: `isInPlayApp()` hides upsell; `create-order` returns `403 play_app_ch
 
 ## Owner checklist (manual)
 
-1. **Toss Payments** — merchant signup & review; paste live/test keys into Vercel.
-2. **Supabase** — apply migrations; store service role key in Vercel only.
-3. **Coupang Partners** — signup, create links, fill `coupang-lucky-items.js`.
-4. **Legal** — 통신판매업 신고번호 in `business-info.mjs`; counsel review drafts.
-5. Set flags when ready.
+1. **통신판매업 신고** — 완료 (2026-경기오산-1107).
+2. **Toss Payments** — 대표/운영자가 가맹점 가입·심사; 에이전트가 대행하지 않음. 승인 후 라이브/테스트 키를 Vercel에만 입력.
+3. **Supabase** — migrations 적용; service role key는 Vercel에만.
+4. **Coupang Partners** — signup, create links, fill `coupang-lucky-items.js`.
+5. **Legal** — counsel review of `/terms/`, `/refund/`, privacy PG section.
+6. **Flags** — 별도 go-live 승인 후에만 `ENABLE_PAID_READING` / `SHOW_BUSINESS_INFO` 설정.

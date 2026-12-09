@@ -55,7 +55,7 @@ export default {
   "paid_interest.cta": "출시 알림 받기",
   "paid_interest.thanks": "관심 감사해요! 출시 소식은 이 페이지에서 알려드릴게요.",
   "ads.sponsored_label": "광고",
-  "foot.business_html": "사업자: mbox solutions(법인) · 사업자등록번호: <span class=\"placeholder\">[사업자등록번호를 입력하세요]</span> · 통신판매업: <span class=\"placeholder\">[통신판매업 신고번호를 입력하세요]</span> · 주소: <span class=\"placeholder\">[사업장 주소를 입력하세요]</span>",
+  "foot.business_html": "사업자: mbox solutions(법인) · 사업자등록번호: <span class=\"placeholder\">[사업자등록번호를 입력하세요]</span> · 통신판매업: 2026-경기오산-1107 · 주소: <span class=\"placeholder\">[사업장 주소를 입력하세요]</span>",
   "consent.foot_html": "📊 익명 통계 제공 <b class=\"collect-state\"></b> · <a href=\"#\" class=\"link\" data-privacy>안내·끄기</a>",
   "cmp.eyebrow": "🤝 친구와 손금 비교",
   "cmp.me": "나",

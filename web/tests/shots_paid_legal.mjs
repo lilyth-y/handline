@@ -23,7 +23,7 @@ const mockConfig = JSON.stringify({
   tossClientKey: 'test_ck_docs_only',
   paymentsReady: true,
   businessFooterHtml:
-    '상호 엠박스 주식회사 · 대표 손영민 · 사업자등록번호 475-88-03683 · 통신판매업신고번호 [신고번호] · 주소 경기도 오산시 한신대길 137 창업보육센터 2층 9210호',
+    '상호 엠박스 주식회사 · 대표 손영민 · 사업자등록번호 475-88-03683 · 통신판매업신고번호 2026-경기오산-1107 · 주소 경기도 오산시 한신대길 137 창업보육센터 2층 9210호',
 });
 
 const server = http.createServer((req, res) => {
