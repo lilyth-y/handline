@@ -13,8 +13,8 @@ export default {
    fine: `Every reading is palm reading just for fun. It is not a diagnosis and does not replace medical, legal, financial or career advice.`,
   },
   life: {
-   title: `Life Line | Palm Guide | Hoa the Fox Sage`,
-   desc: `Where the life line sits on your palm, how traditional palmistry reads it, and how the Hoa the Fox Sage app looks at its length, curve, breaks and branches in a flat photo.`,
+   title: `Life Line Meaning: Length, Breaks & How to Read Yours · Hoa`,
+   desc: `Life line meaning in palmistry—where it sits, length, breaks, branches—and how to check yours in a photo. Fun reading only, not health advice.`,
    h1: `🌿 Life Line`,
    bubble: `Aha, look at that big arc wrapping around your thumb. That, my friend, is the life line.`,
    sections: [
@@ -30,11 +30,11 @@ export default {
      `It takes the line's length relative to the width of your palm, and the curve of the arc around your thumb (how wide it swings). It also checks for breaks and for branches splitting off the main line. Clarity and thickness are only used as soft signals, and if the light or focus is blurry the same hand can give slightly different numbers.`,
      `The measurements are just material for talking about vitality and rhythm against traditional rules, not a health diagnosis. Please enjoy the result lightly, just for fun.`]],
    ],
-   fine: FINE,
+   fine: `Hoa the Fox Sage only looks at length, curvature, breaks and branches in a flat photo. Results are palm reading just for fun and never make claims about your health or your future. For breaks and double life lines, continue in the <a class="link" href="/en/guide/life-line-patterns/">life line patterns guide</a>.`,
   },
   head: {
-   title: `Head Line | Palm Guide | Hoa the Fox Sage`,
-   desc: `Where the head line sits, how traditional palmistry reads it, and how the Hoa the Fox Sage app measures its length, curve, breaks and branches in a flat photo.`,
+   title: `Head Line Meaning: Thinking Style & How to Find Yours · Hoa`,
+   desc: `Head line meaning in palmistry—length, slope, breaks—and thinking-style hints from a flat photo. Fun reading only, not an IQ score.`,
    h1: `⭐ Head Line`,
    bubble: `Look at that line crossing your palm. That is the path your thoughts travel: the head line.`,
    sections: [
@@ -50,7 +50,7 @@ export default {
      `Whether the line starts together with the life line, and how straight or curved it is, are used when talking about how you start things and the grain of your thinking. Light, angle, and how much you spread or curl your fingers can change how the curve looks, so it helps to pick the photo where your palm is flattest and the lines are clearest.`,
      `The result does not predict intelligence or school grades. It is a light palm reading that sets the grain of your palm beside traditional stories.`]],
    ],
-   fine: FINE,
+   fine: `Hoa the Fox Sage only looks at length, curvature, breaks and branches in a flat photo. Results are palm reading just for fun and never make claims about your health or your future. For thinking style and work hints, continue in the <a class="link" href="/en/guide/head-line-career/">head line career guide</a>.`,
   },
   heart: {
    title: `Heart Line Meaning: Shape, Love Style & How to Find Yours · Hoa`,
