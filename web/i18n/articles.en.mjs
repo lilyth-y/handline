@@ -14,7 +14,7 @@ export default {
   related: 'Keep reading',
   cta_h: 'What do your lines look like?',
   cta_p: 'One photo is all it takes: Hoa measures your four major lines and matches you with one of twelve foxes. Your photo is analyzed on your phone and never stored on a server.',
-  cta_btn: 'Read my palm',
+  cta_btn: 'Analyze my palm free',
   note_h: 'Before you read',
  },
  index: {
@@ -34,8 +34,8 @@ export default {
   'simian-line': {
    emo: '➖', card: 'The simian line, fully explained', small: 'Shape · personality · strengths · myths',
    crumb: 'Simian line',
-   title: 'Simian Line Meaning: Shape, Personality and Common Myths · Hoa the Fox Sage',
-   desc: 'What does it mean when your head and heart lines merge into one straight line across the palm? How to recognize a true simian line, what traditional palmistry says about it, strengths, watch-outs and myths.',
+   title: 'Simian Line Meaning: How to Spot It and What It Means · Hoa',
+   desc: 'Simian line meaning in plain English: how to spot a true single palmar crease, personality lore, strengths, myths, and how it differs from look-alikes.',
    h1: '➖ The simian line, fully explained',
    bubble: 'Ho ho, one great road straight across the palm! A rare hand draws many rumors. Let me untangle them one by one.',
    lead: `On most palms the head line and the heart line run separately. A simian line is what you get when the two merge into a single crease that runs straight across the palm. It is also called a single palmar crease, and in Korea it has a nickname that means "the clenched hand". Because it looks so striking, it attracts dramatic claims like "people with a simian line are stubborn" or "they either succeed hugely or fail hugely". Traditional readings are actually far more nuanced. This guide walks through how to recognize the shape, what it is said to mean for personality, its strengths and watch-outs, and the myths that deserve to be retired.`,
@@ -585,8 +585,8 @@ export default {
   'hand-shapes': {
    emo: '🔥', card: 'Four hand shapes and finger ratios', small: 'Fire · Earth · Air · Water hands',
    crumb: 'Hand shapes',
-   title: 'The Four Hand Shapes (Fire, Earth, Air, Water) and Finger Ratios · Hoa the Fox Sage',
-   desc: 'The four elemental hand types of traditional palmistry (fire, earth, air and water hands), how to measure palm and finger proportions yourself, what each finger symbolizes, finger ratios and caveats.',
+   title: 'Hand Shapes & Finger Ratios: Fire, Earth, Air, Water · Hoa',
+   desc: 'Hand shapes and finger-to-palm ratios: fire, earth, air and water types, a quick self-check, finger meanings, and caveats.',
    h1: '🔥 Four hand shapes and what finger ratios suggest',
    bubble: 'Ho ho, the old sages looked at the whole hand before a single line. You must know the shape of the bowl to see what it holds.',
    lead: `Traditional palmistry looks at the shape of the whole hand before reading any lines. Whether the palm is square or long, and whether the fingers are long or short compared with the palm, sets the foundation of temperament. The most popular classification is Western palmistry's four elemental types: fire, earth, air and water hands. This guide shows you how to measure your own hand, describes each type, explains what individual finger lengths and ratios are said to mean, and covers the caveats.`,
