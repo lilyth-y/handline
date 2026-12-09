@@ -268,9 +268,9 @@ export default {
  },
 
  faq: {
-  title: `FAQ | Hoa the Fox Sage's Palm Reading`,
-  desc: `Frequently asked questions about Hoa the Fox Sage's Palm Reading: whether photos are stored, how the analysis works, left or right hand, why results differ, photo tips, sharing, cost and ads, and contact.`,
-  h1: `Frequently Asked Questions`,
+  title: `Palm Reading FAQ: Photo Storage, Left vs Right Hand · Hoa`,
+  desc: `Palm reading FAQ—are photos stored, left vs right hand, why results change, photo tips, free use and ads. Check your palm in one photo.`,
+  h1: `Palm Reading FAQ`,
   bubble: `Ho ho, I knew you would be curious. Let me answer what folks ask most.`,
   intro: `Here are questions that come up often when using Hoa the Fox Sage's Palm Reading. If yours is not here, email us at the address on the <a class="link" href="/en/about/">About</a> page.`,
   items: [
