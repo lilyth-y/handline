@@ -141,7 +141,7 @@ function footer(lang) {
     <a href="/guide/">${escText(t('nav.guide'))}</a>
     <a href="/foxes/">${escText(CONTENT[lang].labels.foxes)}</a>
     ${EXTRA[lang] ? `<a href="/faq/">${escText(EXTRA[lang].labels.faq)}</a>\n    ` : ''}<a href="/about/">${escText(t('nav.about'))}</a>
-    <a href="/privacy/">${escText(t('nav.privacy'))}</a>
+    ${lang === 'ko' ? '<a href="/tools/online-exposure/">노출 정리</a>\n    ' : ''}<a href="/privacy/">${escText(t('nav.privacy'))}</a>
     <a href="/terms/">${escText(t('nav.terms'))}</a>
     ${lang === 'ko' ? '<a href="/refund/">환불정책</a>\n    ' : ''}</nav>
   <p class="site-foot-copy">${escText(t('foot.copy'))}</p>
@@ -479,9 +479,15 @@ const urlset = PAGES.flatMap(([page]) => GEN.filter((lang) => langsFor(page).inc
 ${alts.join('\n')}
   </url>`;
 }));
+const extraUrls = `  <url>
+    <loc>${ORIGIN}/tools/online-exposure/</loc>
+    <lastmod>${LASTMOD_NEW}</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>`;
 files.set(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlset.join('\n')}
+${extraUrls}
 </urlset>
 `);
 

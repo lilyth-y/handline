@@ -1224,4 +1224,9 @@
     <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/terms/"/>
   </url>
+  <url>
+    <loc>https://hoadosa.com/tools/online-exposure/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
