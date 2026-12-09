@@ -43,3 +43,17 @@ export async function updateOrder(orderId, patch) {
     prefer: 'return=representation',
   });
 }
+
+/** Only updates rows whose status is in `statuses` (avoids clobbering paid/cancelled). */
+export async function updateOrderIfStatusIn(orderId, patch, statuses) {
+  const list = (statuses || []).map((s) => encodeURIComponent(String(s))).join(',');
+  if (!list) throw new Error('updateOrderIfStatusIn: statuses required');
+  return sbFetch(
+    `/rest/v1/paid_readings?order_id=eq.${encodeURIComponent(orderId)}&status=in.(${list})`,
+    {
+      method: 'PATCH',
+      body: patch,
+      prefer: 'return=representation',
+    },
+  );
+}
