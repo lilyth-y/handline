@@ -51,7 +51,7 @@ export default {
   "paid.preview_only": "미리보기 모드예요. 결제를 쓰려면 ENABLE_PAID_READING 과 토스 키를 설정해 주세요.",
   "paid.app_unavailable": "앱에서는 상세 풀이 결제를 아직 지원하지 않아요. 곧 찾아올게요!",
   "paid_interest.aria": "상세 손금 풀이 알림",
-  "paid_interest.body": "지금 결과는 요약이에요. 연애·재물·직업·건강을 더 깊게 풀어 주는 상세 풀이(예상 3,900원)가 열리면, 이 기기에서만 바로 알려드릴까요?",
+  "paid_interest.body": "지금 결과는 요약이에요. 연애·재물·직업·건강을 더 깊게 풀어 주는 상세 풀이(예상 2,900원)가 열리면, 이 기기에서만 바로 알려드릴까요?",
   "paid_interest.cta": "상세 풀이 나오면 이 기기에서 알림 받기",
   "paid_interest.thanks": "관심 감사해요! 상세 풀이가 열리면 이 결과 화면에서 바로 안내할게요.",
   "ads.sponsored_label": "광고",
