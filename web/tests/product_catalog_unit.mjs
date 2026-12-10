@@ -1,8 +1,8 @@
 import { getProduct, listSellableProducts, rejectClientAmount, resolveProductId } from '../api/_lib/product-catalog.mjs';
 
 const detailed = getProduct('detailed_reading');
-if (!detailed || detailed.amountKrw !== 3900) {
-  console.error('detailed_reading default amount expected 3900', detailed);
+if (!detailed || detailed.amountKrw !== 2900) {
+  console.error('detailed_reading default amount expected 2900', detailed);
   process.exit(1);
 }
 

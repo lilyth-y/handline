@@ -14,7 +14,7 @@ See `env.monetization.example`. Summary:
 | `TOSS_SECRET_KEY` | Toss **secret** key — server confirm/cancel/webhook only; never expose to client |
 | `TOSS_WEBHOOK_SECRET` | Optional HMAC secret for `POST /api/paid/webhook` (`Toss-Signature` header) |
 | `PAID_REFUND_SECRET` | Bearer token for `POST /api/paid/cancel` (admin refund) |
-| `PAID_READING_AMOUNT_KRW` | Legacy override for `detailed_reading` catalog price (default catalog **3900**) |
+| `PAID_READING_AMOUNT_KRW` | Legacy override for `detailed_reading` catalog price (default catalog **2900**) |
 | `PAID_PRODUCT_DETAILED_READING_KRW` | Per-product override (preferred) |
 | `PAID_PRODUCT_BUNDLE_COMPATIBILITY_KRW` | Bundle price when `PAID_BUNDLE_ENABLED=1` |
 | `PAID_BUNDLE_ENABLED` | `1` to sell optional bundle SKU (default off) |
@@ -40,7 +40,7 @@ Single source of truth: `api/_lib/product-catalog.mjs`.
 
 | Product ID | Default price (KRW) | Notes |
 |------------|---------------------|--------|
-| `detailed_reading` | 3,900 | 상세 손금 풀이 (launch proposal) |
+| `detailed_reading` | 2,900 | 상세 손금 풀이 (launch proposal) |
 | `bundle_compatibility` | 5,900 | Optional; `PAID_BUNDLE_ENABLED=1` only |
 
 Server always sets amount from catalog; client-sent `amount` / `price` is rejected (`400 client_amount_not_allowed`). `/api/config` exposes `products[]` when paid flag is on.
