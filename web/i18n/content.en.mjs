@@ -103,7 +103,7 @@ export default {
  foxdescTpl: true,
  labels: {
   crumb_sep: ` & `,
-  home: `Hoa the Fox Sage`, guide: `Palm Guide`, foxes: `All 12 Foxes`, about: `About`, privacy: `Privacy notice`, terms: `Terms of Use`,
+  home: `Hoa the Fox Sage`, guide: `Palm Guide`, foxes: `All 12 Foxes`, about: `About`, contact: `Contact`, privacy: `Privacy notice`, terms: `Terms of Use`,
   cta_read: `Read my palm ✨`, cta_fox: `Find my fox 🦊`, cta_about: `Read my palm ✨`, back_guide: `← Palm Guide`, back_foxes: `← All 12 Foxes`,
   fox_h_what: `What kind of fox is this?`, fox_h_traits: `Shades of this aura`, fox_h_compat: `Foxes that pair well`, fox_h_others: `Meet the other foxes`,
   fox_compat_intro: `The stories below are old palmistry lore about aura: pairings said to suit each other because their grains match or because they fill in each other's gaps. They are not scores measured from palms, so please take them only as a light reference.`,
@@ -148,6 +148,23 @@ export default {
    traits: [`Consideration and patience that put those around at ease`, `Looks for a way rather than raising a voice in conflict`, `Steadiness that keeps its rhythm without hurrying`, `Notices small discomforts and tends to them first`, `Do not only watch others' hearts; let your own cloud rest too`],
    compat: [[`rock`, `When gentle consideration meets sturdy grit, one wraps around the heart and the other becomes the pillar, so it was said.`], [`wave`, `The Cloud Fox and The Wave Fox were seen as a warm pair who look after each other without hurrying.`]] },
  },
+ contact: { title: `Contact | Hoa the Fox Sage's Palm Reading`, desc: `Contact mbox solutions about Hoa the Fox Sage's Palm Reading. Email dbwnstjr@mbox.solutions.`,
+  article: `<p class="crumb"><a href="/">Hoa the Fox Sage</a> | Contact</p>
+    <h1>Contact</h1>
+    <p class="bubble">If you have a question, a short email is enough.</p>
+    <h2>Email</h2>
+    <p>For service issues, guide corrections, ads or privacy questions, write to:</p>
+    <p><a class="link" href="mailto:dbwnstjr@mbox.solutions">dbwnstjr@mbox.solutions</a></p>
+    <h2>Helpful details</h2>
+    <ul class="trait-list">
+      <li>Topic (bug report, guide feedback, partnership, privacy)</li>
+      <li>Device and browser if relevant</li>
+      <li>Please do <b>not</b> attach palm photos. The app does not store photos on a server.</li>
+    </ul>
+    <h2>Before you write</h2>
+    <p>See the <a class="link" href="/guide/">Palm Guide</a>, <a class="link" href="/about/">About</a> page, <a class="link" href="/privacy/">Privacy notice</a>, site <a class="link" href="/faq/">FAQ</a> and <a class="link" href="/guide/palm-faq/">palm FAQ</a>.</p>
+    <p class="fine">Readings are entertainment only; we cannot give medical, legal or investment advice by email.</p>
+    <p><a class="btn primary" href="/">Read my palm ✨</a></p>` },
  about: { title: `About | Hoa the Fox Sage's Palm Reading`, desc: `About Hoa the Fox Sage's Palm Reading, a white nine-tailed fox's palm reading. Operated by mbox solutions; contact dbwnstjr@mbox.solutions.`,
   article: `<p class="crumb"><a href="/">Hoa the Fox Sage</a> | About</p>
     <h1>Meet Hoa the Fox Sage</h1>

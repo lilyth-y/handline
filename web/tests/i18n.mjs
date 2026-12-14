@@ -66,6 +66,7 @@ const vars = (s) => [...String(s).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(
     for (const [k, v] of Object.entries(strip(C.ko).foxShape)) if (JSON.stringify(a.foxShape[k]) !== JSON.stringify(v)) diffs.push(`${l}:fox.${k}`);
     for (const k of Object.keys(C.ko.labels)) if (!(k in C[l].labels) && k !== 'fox_title_suffix') diffs.push(`${l}:labels.${k}`);
     for (const k of ['about', 'terms', 'privacy', 'foxidx']) if (!C[l][k]) diffs.push(`${l}:${k}`);
+    if (l !== 'ko' && C[l].refund) diffs.push(`${l}:refund should be ko-only`);
   }
   check('content_structure_matches_ko', diffs.length === 0 && !!ref, { diffs });
 }

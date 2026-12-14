@@ -43,6 +43,18 @@ body.site-page{background:var(--navy);min-height:100vh}
 .site-article h2[id]{scroll-margin-top:16px}
 .site-article .cta-box{margin:24px 0 8px;padding:16px 14px;border:1px solid var(--gold);border-radius:16px;background:#ffd36a10;text-align:center}
 .site-article .cta-box h2{margin-top:0}
+.palm-diagram{margin:12px auto 18px;max-width:220px;text-align:center}
+.palm-diagram svg{display:block;margin:0 auto}
+.palm-diagram-cap{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.home-guides{margin:14px 0 16px;text-align:left;padding:14px 14px 12px}
+.home-guides h2{font-size:16px;margin:0 0 8px;color:var(--gold)}
+.home-guides>.fine{margin:0 0 10px;font-size:13px;line-height:1.55}
+.home-guide-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.home-guide-list a{display:block;text-decoration:none;color:inherit;padding:10px 10px;border-radius:12px;background:#ffffff08;border:1px solid #b9a7ff22}
+.home-guide-list a:hover{border-color:var(--lav)}
+.home-guide-list b{display:block;font-size:14px;margin-bottom:3px;color:var(--text)}
+.home-guide-list span{font-size:12.5px;color:var(--muted);line-height:1.45}
 .site-foot{width:100%;margin-top:22px;padding-top:16px;border-top:1px solid #b9a7ff22;text-align:center;position:relative;z-index:1}
 .screen>.site-foot{margin-top:18px}
 .site-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}

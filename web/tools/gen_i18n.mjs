@@ -8,15 +8,20 @@ import { LANGS, LANG_IDS, ORIGIN, pathFor, langsFor, GUIDE_ARTICLES } from '../p
 import { makeT } from '../public/js/i18n/core.js';
 import { RULES } from '../public/js/rules.js';
 import { TYPE_EMOJI } from '../public/js/copy.js';
+import { PALM_DIAGRAMS } from '../i18n/palm-diagrams.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const CHECK = process.argv.includes('--check');
 const LASTMOD = '2026-11-19';
-const LASTMOD_NEW = '2026-12-09';   // 본문을 보강한 페이지(ko/en)
+const LASTMOD_NEW = '2026-12-14';   // 본문을 보강한 페이지(ko/en)
 const EXTRA_LANGS = ['ko', 'en'];   // i18n/extra.<lang>.mjs (애드센스 재심사용 보강 콘텐츠). ja/zh-tw 는 기존 그대로
 const ARTICLE_DATE = '2026-12-02';  // 심층 가이드 12편 최초 작성일
-const ARTICLE_UPDATED = '2026-12-09'; // 타이틀·CTA 갱신일 (dateModified)
+const ARTICLE_UPDATED = '2026-12-14'; // 타이틀·CTA 갱신일 (dateModified)
+const BATCH2_SLUGS = new Set([
+  'beginner-guide', 'sun-line', 'marriage-line', 'mercury-line', 'bracelet-lines', 'girdle-of-venus',
+  'intuition-line', 'palm-myths', 'palm-faq', 'children-line',
+]);
 
 const TYPE_IDS = RULES.types.map((x) => x.id);
 const GUIDE_LINES = [['life', '🌿', 'life'], ['head', '⭐', 'head'], ['heart', '💕', 'heart'], ['fate', '🏆', 'fate']];
@@ -37,7 +42,7 @@ for (const l of GEN) {
 }
 
 /** 본문 HTML 안의 사이트 내부 링크(/guide/ …, /#privacy)에 언어 접두어를 붙인다. 루트(/)·lang-menu 링크는 건드리지 않는다. */
-const PAGE_HREF = /href="(\/(?:(?:guide|foxes|about|faq|privacy|terms)(?:\/[^"]*)?|#[^"]+))"/g;
+const PAGE_HREF = /href="(\/(?:(?:guide|foxes|about|contact|faq|privacy|terms)(?:\/[^"]*)?|#[^"]+))"/g;
 const localize = (html, lang) => (lang === 'ko' ? html : html.replace(PAGE_HREF, (m, p) => `href="${pathFor(lang, p)}"`));
 
 const jsonLdTag = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -141,7 +146,8 @@ function footer(lang) {
     <a href="/guide/">${escText(t('nav.guide'))}</a>
     <a href="/foxes/">${escText(CONTENT[lang].labels.foxes)}</a>
     ${EXTRA[lang] ? `<a href="/faq/">${escText(EXTRA[lang].labels.faq)}</a>\n    ` : ''}<a href="/about/">${escText(t('nav.about'))}</a>
-    ${lang === 'ko' ? '<a href="/tools/online-exposure/">노출 정리</a>\n    ' : ''}<a href="/privacy/">${escText(t('nav.privacy'))}</a>
+    <a href="/contact/">${escText(t('nav.contact'))}</a>
+    <a href="/privacy/">${escText(t('nav.privacy'))}</a>
     <a href="/terms/">${escText(t('nav.terms'))}</a>
     ${lang === 'ko' ? '<a href="/refund/">환불정책</a>\n    ' : ''}</nav>
   <p class="site-foot-copy">${escText(t('foot.copy'))}</p>
@@ -247,9 +253,10 @@ function guideLine(lang, id) {
   const exSecs = EXTRA[lang]?.guideLines?.[id];   // 보강 절은 '앱은 이렇게 봐요'(마지막 절) 앞에 넣는다
   const secs = (exSecs ? [...baseSecs.slice(0, -1), renderSecs(exSecs), baseSecs[baseSecs.length - 1]] : baseSecs).join('\n    ');
   const nm = T[lang]('line.' + id);
+  const diagram = lang === 'ko' && PALM_DIAGRAMS[id] ? `\n    ${PALM_DIAGRAMS[id]}\n    ` : '';
   return { title: g.title, desc: g.desc, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(nm))}
     <h1>${g.h1}</h1>
-    <p class="bubble">${g.bubble}</p>
+    <p class="bubble">${g.bubble}</p>${diagram}
     ${secs}
     <p class="fine">${g.fine}</p>
     ${navBlock(`<a href="/guide/">${escText(L.back_guide)}</a>`, `<a class="btn primary" href="/">${escText(L.cta_read)}</a>`)}` };
@@ -271,11 +278,17 @@ function articlePage(lang, slug) {
   const toc = a.sections.map(([id, h]) => `<li><a href="#${id}">${h.replace(/<[^>]+>/g, '')}</a></li>`).join('');
   const secs = a.sections.map(([id, h, ps]) => `<h2 id="${id}">${h}</h2>\n    ${ps.map((p) => (p.startsWith('<') ? p : `<p>${p}</p>`)).join('\n    ')}`).join('\n    ');
   if (a.related.length < 3 || a.related.length > 4 || a.related.includes(slug)) throw new Error(`article ${slug}: related must be 3~4 other guides`);
-  return { title: a.title, desc: a.desc, date: ARTICLE_DATE, dateModified: ARTICLE_UPDATED, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(a.crumb))}
+  const pubDate = a.date || (BATCH2_SLUGS.has(slug) ? LASTMOD_NEW : ARTICLE_DATE);
+  const modDate = a.dateModified || a.date || (BATCH2_SLUGS.has(slug) ? LASTMOD_NEW : ARTICLE_UPDATED);
+  const diagramKey = slug === 'beginner-guide' ? 'beginner' : slug;
+  const diagramSvg = a.diagram || (lang === 'ko' ? PALM_DIAGRAMS[diagramKey] : '');
+  const diagram = diagramSvg ? `\n    ${diagramSvg}\n    ` : '';
+  const fine = a.fine || EXTRA[lang].guidePages.hands.fine;
+  return { title: a.title, desc: a.desc, date: pubDate, dateModified: modDate, article: `${crumb(lang, `<a href="/guide/">${escText(L.guide)}</a>`, escText(a.crumb))}
     <h1>${a.h1}</h1>
-    <p class="post-meta">${escText(al.published)} <time datetime="${ARTICLE_DATE}">${ARTICLE_DATE}</time> · ${escText(al.updated)} <time datetime="${ARTICLE_UPDATED}">${ARTICLE_UPDATED}</time> · mbox solutions</p>
+    <p class="post-meta">${escText(al.published)} <time datetime="${pubDate}">${pubDate}</time> · ${escText(al.updated)} <time datetime="${modDate}">${modDate}</time> · mbox solutions</p>
     <p class="bubble">${a.bubble}</p>
-    <p class="lead">${a.lead}</p>
+    <p class="lead">${a.lead}</p>${diagram}
     <aside class="note"><b>${escText(al.note_h)}</b> ${a.note}</aside>
     <nav class="toc" aria-label="${esc(al.toc)}"><b>${escText(al.toc)}</b><ol>${toc}</ol></nav>
     ${secs}
@@ -288,7 +301,7 @@ function articlePage(lang, slug) {
     <div class="guide-list">
       ${a.related.map((x) => guideCard(lang, x)).join('')}
     </div>
-    <p class="fine">${EXTRA[lang].guidePages.hands.fine}</p>
+    <p class="fine">${fine}</p>
     ${navBlock(`<a href="/guide/">${escText(L.back_guide)}</a>`, `<a class="btn primary" href="/">${escText(L.cta_read)}</a>`)}` };
 }
 const ARTICLE_SLUGS = GUIDE_ARTICLES;
@@ -436,6 +449,7 @@ function homePage(lang) {
   const src = lang === 'ko' ? tpl : tpl.replace(/^.*(?:r-donate|r-coupang|r-paid-upsell).*\n/gm, '');
   const body = src.replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
     if (k === 'footer') return footer(lang).replace(/\n/g, '\n    ');
+    if (k === 'home_featured') return (lang === 'ko' && EXTRA.ko?.homeFeatured) ? EXTRA.ko.homeFeatured : '';
     if (k === 'lang_switch_top') return langSwitch(lang, '/', 'top');
     if (k === 'priv_app') return privApp(lang);
     if (!t.has(k)) throw new Error(`template key ${k} missing (${lang})`);
@@ -454,7 +468,8 @@ const PAGES = [
   ['/guide/hands/', (l) => guideExtraPage(l, 'hands')], ['/guide/minor/', (l) => guideExtraPage(l, 'minor')], ['/guide/how/', (l) => guideExtraPage(l, 'how')],
   ...ARTICLE_SLUGS.map((slug) => [`/guide/${slug}/`, (l) => articlePage(l, slug)]),
   ['/faq/', faqPage],
-  ['/about/', aboutPage], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
+  ['/about/', aboutPage], ['/contact/', (l) => rawPage(l, 'contact')], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
+  ['/refund/', (l) => rawPage(l, 'refund')],
 ];
 for (const lang of GEN) {
   for (const [page, fn] of PAGES) {
@@ -467,7 +482,7 @@ for (const lang of GEN) {
   }
 }
 // sitemap (hreflang 대체 주소 포함). 공유 랜딩(/s/…)은 noindex 라 넣지 않는다.
-const BOOSTED = /^\/(guide|foxes|about|faq)\//;   // 보강한 페이지(ko/en)의 lastmod 는 새 날짜
+const BOOSTED = /^\/(guide|foxes|about|faq|contact)\//;   // 보강한 페이지(ko/en)의 lastmod 는 새 날짜
 const urlset = PAGES.flatMap(([page]) => GEN.filter((lang) => langsFor(page).includes(lang)).map((lang) => {
   const lastmod = EXTRA[lang] && BOOSTED.test(page) ? LASTMOD_NEW : LASTMOD;
   const alts = langsFor(page).flatMap((l) => LANGS[l].hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${pathFor(l, page)}"/>`));
@@ -479,15 +494,9 @@ const urlset = PAGES.flatMap(([page]) => GEN.filter((lang) => langsFor(page).inc
 ${alts.join('\n')}
   </url>`;
 }));
-const extraUrls = `  <url>
-    <loc>${ORIGIN}/tools/online-exposure/</loc>
-    <lastmod>${LASTMOD_NEW}</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>`;
 files.set(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlset.join('\n')}
-${extraUrls}
 </urlset>
 `);
 

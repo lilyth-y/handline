@@ -23,11 +23,18 @@ export function stripLang(pathname) {
 export const pathFor = (lang, p = '/') => `${LANGS[lang].prefix}${p}`;
 
 /** 한국어·영어로만 있는 심층 가이드 글 주소(slug). 생성기·언어 전환 스크립트가 같이 쓴다. */
-export const GUIDE_ARTICLES = ['simian-line', 'm-line', 'life-line-patterns', 'heart-line-love', 'head-line-career', 'fate-line-changes', 'mounts', 'hand-shapes', 'palm-changes', 'compatibility', 'east-vs-west', 'photo-checklist'];
+export const GUIDE_ARTICLES = [
+  'simian-line', 'm-line', 'life-line-patterns', 'heart-line-love', 'head-line-career', 'fate-line-changes',
+  'mounts', 'hand-shapes', 'palm-changes', 'compatibility', 'east-vs-west', 'photo-checklist',
+  'beginner-guide', 'sun-line', 'marriage-line', 'mercury-line', 'bracelet-lines', 'girdle-of-venus',
+  'intuition-line', 'palm-myths', 'palm-faq', 'children-line',
+];
 
 /** 일부 언어로만 제공하는 페이지(나머지 언어 페이지는 아직 없다). 없으면 모든 언어. 생성기·테스트·sitemap·언어 전환이 같이 쓴다. */
 export const PAGE_LANGS = {
   '/faq/': ['ko', 'en'],
+  '/contact/': ['ko', 'en', 'ja', 'zh-tw'],
+  '/refund/': ['ko'],
   '/guide/hands/': ['ko', 'en'],
   '/guide/minor/': ['ko', 'en'],
   '/guide/how/': ['ko', 'en'],

@@ -1,6 +1,8 @@
 // English in-depth palm reading guides (12 articles, /en/guide/<slug>/). Rendered by articlePage in tools/gen_i18n.mjs.
 // Rules: keep what the app actually measures (length, curvature, breaks, branches, clarity, thickness and start point
 // of the four major lines) separate from traditional palmistry. No medical, lifespan or marriage-count claims. No 3D content.
+import batch2 from './guides-batch2.en.mjs';
+
 const ul = (items) => `<ul class="trait-list">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const ol = (items) => `<ol class="step-list">${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 const NOTE_TRAD = `The Hoa the Fox Sage app focuses on the four major lines (life, head, heart and fate). This article is a reference guide to traditional palmistry, and some of the features it covers are not measured by the app.`;
@@ -20,13 +22,13 @@ export default {
  index: {
   title: 'Palm Guide: From the Major Lines to the Simian Line, the M and the Mounts · Hoa the Fox Sage',
   desc: 'A palm reading library by topic: the life, head, heart and fate lines and their detailed patterns, special lines like the simian line and the M, mounts and hand shapes, palm photo tips and Eastern vs. Western palmistry.',
-  intro: `Hoa the Fox Sage finds the life, head, heart and fate lines in a single palm photo and sets them against traditional palmistry. Your photo is analyzed on your phone and never sent to a server. This page gathers nineteen palm reading guides by topic, from the basics of the four major lines and their detailed patterns to special lines like the simian line and the M, the mounts and hand shapes, photo tips and reading palms together. Each guide keeps what the app actually measures (the four major lines) separate from traditional palmistry lore.`,
+  intro: `Hoa the Fox Sage finds the life, head, heart and fate lines in a single palm photo and sets them against traditional palmistry. Your photo is analyzed on your phone and never sent to a server. This page gathers twenty-nine palm reading guides by topic, from the four major lines and their patterns to special and minor lines, mounts and hand shapes, beginner notes, myths and FAQ, photo tips and reading palms together. Each guide keeps what the app actually measures separate from traditional lore.`,
   h_cats: 'Browse by topic',
   cats: [
    ['lines', '📏 The major lines in depth', 'Life, head, heart and fate lines, from the basics to detailed patterns.', ['life', 'head', 'heart', 'fate', 'life-line-patterns', 'head-line-career', 'heart-line-love', 'fate-line-changes']],
-   ['special', '✨ Special lines', 'The simian line, the M on the palm, the sun and marriage lines, and the myths around them.', ['simian-line', 'm-line', 'minor']],
+   ['special', '✨ Special and minor lines', 'Simian line, M, sun, marriage, mercury, bracelet, girdle, intuition and children lines.', ['simian-line', 'm-line', 'minor', 'sun-line', 'marriage-line', 'mercury-line', 'bracelet-lines', 'girdle-of-venus', 'intuition-line', 'children-line']],
    ['shape', '🖐️ Hand shapes and mounts', 'Beyond the lines: the mounts of the palm, the four hand shapes and how palms change.', ['mounts', 'hand-shapes', 'palm-changes']],
-   ['use', '🧭 Practice and method', 'Taking a good photo, reading palms together, East vs. West, and how Hoa works.', ['hands', 'photo-checklist', 'compatibility', 'east-vs-west', 'how']],
+   ['use', '🧭 Practice and method', 'Beginner path, myths, FAQ, photos, reading together, East vs. West, and how Hoa works.', ['beginner-guide', 'palm-myths', 'palm-faq', 'hands', 'photo-checklist', 'compatibility', 'east-vs-west', 'how']],
   ],
  },
  articles: {
@@ -996,5 +998,6 @@ export default {
    ],
    related: ['palm-changes', 'life-line-patterns', 'm-line', 'compatibility'],
   },
+  ...batch2,
  },
 };

@@ -67,6 +67,7 @@ export default {
   "nav.guide": "手相小故事",
   "nav.foxes": "狐狸圖鑑",
   "nav.about": "關於",
+  "nav.contact": "聯絡我們",
   "nav.privacy": "隱私權",
   "nav.terms": "使用條款",
   "nav.foxes_short": "圖鑑",
