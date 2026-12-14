@@ -33,7 +33,8 @@ export const GUIDE_ARTICLES = [
 /** 일부 언어로만 제공하는 페이지(나머지 언어 페이지는 아직 없다). 없으면 모든 언어. 생성기·테스트·sitemap·언어 전환이 같이 쓴다. */
 export const PAGE_LANGS = {
   '/faq/': ['ko', 'en'],
-  '/contact/': ['ko', 'en'],
+  '/contact/': ['ko', 'en', 'ja', 'zh-tw'],
+  '/refund/': ['ko', 'en', 'ja', 'zh-tw'],
   '/guide/hands/': ['ko', 'en'],
   '/guide/minor/': ['ko', 'en'],
   '/guide/how/': ['ko', 'en'],

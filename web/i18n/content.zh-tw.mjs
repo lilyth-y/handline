@@ -146,7 +146,23 @@ export default {
    traits: [`讓身邊的人感到自在的體貼與耐心`, `面對衝突不靠音量，而是找出路`, `不急不躁、守著節奏的穩定感`, `連小小的不舒服都察覺，並先照顧好`, `別只看別人的心，也讓自己的雲休息一下`],
    compat: [[`rock`, `溫柔的體貼遇上堅實的毅力，據說一個人包覆著心，一個人成為依靠的支柱。`], [`wave`, `平和的雲朵手與溫柔的波浪手，被視為不必著急、也能彼此照顧的溫暖關係。`]] },
  },
- contact: { title: `聯絡我們 · 狐仙 Hoa 的手相占卜`, desc: `狐仙 Hoa 手相占卜服務聯絡資訊。`, article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 聯絡我們</p><h1>聯絡我們</h1><p>請參閱韓文版<a class="link" href="/contact/">聯絡頁</a>。</p>` },
+ contact: { title: `聯絡我們 · 狐仙 Hoa 的手相占卜`, desc: `狐仙 Hoa 手相占卜服務聯絡方式。營運 mbox solutions，電子郵件 dbwnstjr@mbox.solutions。`,
+  article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 聯絡我們</p>
+    <h1>聯絡我們</h1>
+    <p class="bubble">有問題寫信即可，我們會依序回覆。</p>
+    <h2>電子郵件</h2>
+    <p>服務異常、指南內容修正、廣告或隱私相關問題，請寄至：</p>
+    <p><a class="link" href="mailto:dbwnstjr@mbox.solutions">dbwnstjr@mbox.solutions</a></p>
+    <h2>方便說明的資訊</h2>
+    <ul class="trait-list">
+      <li>問題類型（錯誤回報、指南建議、合作、隱私等）</li>
+      <li>裝置與瀏覽器（若方便提供）</li>
+      <li>請<b>勿</b>附上手相照片。應用程式不會在伺服器儲存照片。</li>
+    </ul>
+    <h2>可先閱讀的頁面</h2>
+    <p>手相讀法請見<a class="link" href="/guide/">手相小故事</a>，服務介紹請見<a class="link" href="/about/">關於</a>，資料處理請見<a class="link" href="/privacy/">隱私權說明</a>。</p>
+    <p class="fine">占卜內容僅供娛樂，不能取代醫療、法律或投資建議。</p>
+    <p><a class="btn primary" href="/">來看我的手相 ✨</a></p>` },
  about: { title: `關於 · 狐仙 Hoa 的手相占卜`, desc: `認識白色九尾狐狸狐仙 Hoa 的手相占卜。營運單位為 mbox solutions，聯絡信箱 dbwnstjr@mbox.solutions。`,
   article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 關於</p>
     <h1>認識狐仙 Hoa</h1>
@@ -164,6 +180,26 @@ export default {
     </ul>
     <p>個人資料如何處理，整理在<a class="link" href="/privacy/">隱私權說明</a>；使用條件則整理在<a class="link" href="/terms/">使用條款</a>。</p>
     <p><a class="btn primary" href="/">來看手相 ✨</a></p>` },
+ refund: { title: `退款政策 · 狐仙 Hoa 的手相占卜`, desc: `狐仙 Hoa 付費深度手相解讀數位內容的退款政策：電子商務撤回限制與技術故障時的退款流程。`,
+  article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 退款政策</p>
+    <h1>退款政策</h1>
+    <p class="fine">於開放付費結帳並完成通訊交易登記後生效 · 賣方：mbox solutions（股份有限公司）</p>
+    <h2>適用範圍</h2>
+    <p>本政策適用於在 hoadosa.com 付費購買的<b>深度手相解讀</b>等數位內容（以電子方式提供的服務）。付款透過 Toss Payments 處理，我們不會直接儲存您的卡片或簡易支付資訊。</p>
+    <h2>撤回限制（數位內容）</h2>
+    <p>依韓國電子商務相關法規，<b>內容一旦開始提供，消費者可能無法僅因改變心意而撤回訂單。</b>我們會在付款前以勾選框說明並取得同意；付款後即可透過連結立即開啟深度解讀。</p>
+    <h2>全額退款或重新提供</h2>
+    <ul class="trait-list">
+      <li>付款成功但因技術故障等<b>無法開啟深度解讀</b></li>
+      <li>重複扣款、錯誤扣款或付款授權錯誤經確認</li>
+      <li>因我方責任未能提供約定內容</li>
+    </ul>
+    <p>確認後，我們將透過 Toss Payments 退款或重新提供相同內容。</p>
+    <h2>可能無法退款的情況</h2>
+    <p>您已正常開啟深度解讀頁面後僅因改變心意，或因您的裝置、網路、瀏覽器環境造成的閱讀不便（非我方伺服器故障）時，可能不適用退款。</p>
+    <h2>申請方式</h2>
+    <p>退款申請請寄至 <a class="link" href="mailto:sonny@mbox.solutions">sonny@mbox.solutions</a>，並附上付款時間、訂單編號（orderId）與付款方式。我們目標在 3 個工作天內回覆。</p>
+    <p>相關文件：<a class="link" href="/terms/">使用條款</a> · <a class="link" href="/privacy/">隱私權說明</a></p>` },
  terms: { title: `使用條款 · 狐仙 Hoa 的手相占卜`, desc: `狐仙 Hoa 的手相占卜使用條款：純屬娛樂的手相服務性質、照片處理、廣告與聯絡方式。`,
   article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 使用條款</p>
     <h1>使用條款</h1>

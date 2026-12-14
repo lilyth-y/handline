@@ -107,14 +107,17 @@ export default {
     [`Good to know first`, [
      `Minor lines are not like the four main lines (life, head, heart, fate) that nearly everyone has. Plenty of people have them and plenty do not, and when present they are so faint a photo may not pick them up. <b>The Hoa the Fox Sage app does not measure these minor lines.</b> What follows is traditional lore, shared for general interest.`,
     ]],
-    [`The sun line (apollo line)`, [
-     `A vertical line rising toward the ring finger. Tradition linked it to talent becoming known, self-expression, charm and fulfillment at work. Having none is perfectly normal, and hands that do have one are in fact fairly uncommon.`,
+    [`Minor lines at a glance`, [
+     `Sun, mercury and marriage lines are faint and optional. This page is the overview. For position, forks and look-alikes, see each dedicated guide linked below.`,
+    ]],
+    [`The sun line (Apollo line)`, [
+     `A fine line rising vertically from the mount below the ring finger toward that finger, often parallel to the fate line. It is not a horizontal line across the palm. See the <a class="link" href="/en/guide/sun-line/">sun line guide</a>.`,
     ]],
     [`The mercury line (money line)`, [
-     `A line that runs up or down beneath the little finger. It was associated with wit, communication and business sense, and a straight, clear one was read as a gift for words and dealing. It is not a line that tells how much money you will have, and the app's Wealth stars are computed from the shapes of the four main lines, not from this one.`,
+     `A diagonal line from the mount under the little finger into the palm. It symbolizes exchange and skill, not account balances. See the <a class="link" href="/en/guide/mercury-line/">mercury line guide</a>.`,
     ]],
     [`The marriage line (relationship line)`, [
-     `Short horizontal lines on the edge of the palm beneath the little finger. Tradition said they point to deep bonds or important times in relationships. Counting them as the number of marriages is a common myth. Each line is only a light symbol for a bond that moved the heart deeply.`,
+     `Short horizontals on the outer edge under the little finger. Do not count them as weddings. See the <a class="link" href="/en/guide/marriage-line/">marriage line guide</a>.`,
     ]],
     [`A few others`, [
      `<ul class="trait-list"><li><b>The health line.</b> It runs diagonally from the little-finger side toward the wrist. Despite the name it does not reveal anyone's health. The app does not cover it.</li><li><b>The intuition line.</b> A rare crescent curve on the outer edge of the palm, a symbol of intuition and sensitivity.</li><li><b>Bracelet lines.</b> Horizontal creases at the wrist, linked in lore to a person's foundation or sense of security.</li></ul>`,

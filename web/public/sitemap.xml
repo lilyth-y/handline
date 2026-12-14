@@ -1302,6 +1302,9 @@
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/contact/"/>
   </url>
   <url>
@@ -1310,6 +1313,31 @@
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://hoadosa.com/ja/contact/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://hoadosa.com/zh-tw/contact/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/contact/"/>
   </url>
   <url>
@@ -1401,8 +1429,47 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/terms/"/>
   </url>
   <url>
-    <loc>https://hoadosa.com/tools/online-exposure/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://hoadosa.com/refund/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/refund/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/refund/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/refund/"/>
+  </url>
+  <url>
+    <loc>https://hoadosa.com/en/refund/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/refund/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/refund/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/refund/"/>
+  </url>
+  <url>
+    <loc>https://hoadosa.com/ja/refund/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/refund/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/refund/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/refund/"/>
+  </url>
+  <url>
+    <loc>https://hoadosa.com/zh-tw/refund/</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hoadosa.com/refund/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hoadosa.com/en/refund/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hoadosa.com/ja/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://hoadosa.com/zh-tw/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hoadosa.com/refund/"/>
   </url>
 </urlset>
