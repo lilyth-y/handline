@@ -392,6 +392,11 @@ export default {
    ]
   }
  },
+ "contact": {
+  "title": "문의 · 호아 도사의 손금 풀이",
+  "desc": "호아 도사 손금 풀이 서비스 문의 안내. 운영 mbox solutions, 이메일 sonny@mbox.solutions.",
+  "article": "<p class=\"crumb\"><a href=\"/\">호아 도사</a> · 문의</p>\n    <h1>문의하기</h1>\n    <p class=\"bubble\">호호, 글이 길어지면 머리가 어지러우니, 문의는 이쪽으로 남기시게.</p>\n    <h2>이메일</h2>\n    <p>서비스 이용, 손금 가이드 내용, 개인정보·광고 관련 질문은 아래 주소로 보내 주세요. 영업일 기준으로 순서대로 답합니다.</p>\n    <p><a class=\"link\" href=\"mailto:sonny@mbox.solutions\">sonny@mbox.solutions</a></p>\n    <h2>답변에 도움이 되는 정보</h2>\n    <ul class=\"trait-list\">\n      <li>문의 종류(오류 신고, 가이드 수정 제안, 제휴·광고, 개인정보 등)</li>\n      <li>사용 기기와 브라우저(가능하면)</li>\n      <li>손금 사진은 <b>첨부하지 마세요</b>. 앱은 사진을 서버에 저장하지 않으며, 이메일로 손 사진을 보낼 필요가 없습니다.</li>\n    </ul>\n    <h2>먼저 읽어 보시면 좋은 페이지</h2>\n    <p>손금 읽기는 <a class=\"link\" href=\"/guide/\">손금 이야기</a>, 서비스 설명은 <a class=\"link\" href=\"/about/\">소개</a>, 데이터 처리는 <a class=\"link\" href=\"/privacy/\">개인정보 안내</a>에 정리되어 있습니다. 자주 묻는 질문은 <a class=\"link\" href=\"/faq/\">FAQ</a>와 <a class=\"link\" href=\"/guide/palm-faq/\">손금 FAQ</a>를 참고해 주세요.</p>\n    <p class=\"fine\">풀이는 재미로 보는 엔터테인먼트이며, 이메일로 의료·법률·투자 상담을 대신하지 않습니다.</p>\n    <p><a class=\"btn primary\" href=\"/\">손금 보러 가기 ✨</a></p>"
+ },
  "about": {
   "title": "소개 · 호아 도사의 손금 풀이",
   "desc": "하얀 구미호 호아 도사의 손금 풀이 소개. 운영은 mbox solutions, 문의는 dbwnstjr@mbox.solutions.",
@@ -411,6 +416,7 @@ export default {
   "guide": "손금 이야기",
   "foxes": "여우 도감",
   "about": "소개",
+  "contact": "문의",
   "privacy": "개인정보 안내",
   "terms": "이용약관",
   "cta_read": "내 손금 보러 가기 ✨",

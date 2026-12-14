@@ -13,10 +13,10 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const CHECK = process.argv.includes('--check');
 const LASTMOD = '2026-11-19';
-const LASTMOD_NEW = '2026-12-09';   // 본문을 보강한 페이지(ko/en)
+const LASTMOD_NEW = '2026-12-14';   // 본문을 보강한 페이지(ko/en)
 const EXTRA_LANGS = ['ko', 'en'];   // i18n/extra.<lang>.mjs (애드센스 재심사용 보강 콘텐츠). ja/zh-tw 는 기존 그대로
 const ARTICLE_DATE = '2026-12-02';  // 심층 가이드 12편 최초 작성일
-const ARTICLE_UPDATED = '2026-12-09'; // 타이틀·CTA 갱신일 (dateModified)
+const ARTICLE_UPDATED = '2026-12-14'; // 타이틀·CTA 갱신일 (dateModified)
 
 const TYPE_IDS = RULES.types.map((x) => x.id);
 const GUIDE_LINES = [['life', '🌿', 'life'], ['head', '⭐', 'head'], ['heart', '💕', 'heart'], ['fate', '🏆', 'fate']];
@@ -37,7 +37,7 @@ for (const l of GEN) {
 }
 
 /** 본문 HTML 안의 사이트 내부 링크(/guide/ …, /#privacy)에 언어 접두어를 붙인다. 루트(/)·lang-menu 링크는 건드리지 않는다. */
-const PAGE_HREF = /href="(\/(?:(?:guide|foxes|about|faq|privacy|terms)(?:\/[^"]*)?|#[^"]+))"/g;
+const PAGE_HREF = /href="(\/(?:(?:guide|foxes|about|contact|faq|privacy|terms)(?:\/[^"]*)?|#[^"]+))"/g;
 const localize = (html, lang) => (lang === 'ko' ? html : html.replace(PAGE_HREF, (m, p) => `href="${pathFor(lang, p)}"`));
 
 const jsonLdTag = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -141,6 +141,7 @@ function footer(lang) {
     <a href="/guide/">${escText(t('nav.guide'))}</a>
     <a href="/foxes/">${escText(CONTENT[lang].labels.foxes)}</a>
     ${EXTRA[lang] ? `<a href="/faq/">${escText(EXTRA[lang].labels.faq)}</a>\n    ` : ''}<a href="/about/">${escText(t('nav.about'))}</a>
+    <a href="/contact/">${escText(t('nav.contact'))}</a>
     ${lang === 'ko' ? '<a href="/tools/online-exposure/">노출 정리</a>\n    ' : ''}<a href="/privacy/">${escText(t('nav.privacy'))}</a>
     <a href="/terms/">${escText(t('nav.terms'))}</a>
     ${lang === 'ko' ? '<a href="/refund/">환불정책</a>\n    ' : ''}</nav>
@@ -454,7 +455,7 @@ const PAGES = [
   ['/guide/hands/', (l) => guideExtraPage(l, 'hands')], ['/guide/minor/', (l) => guideExtraPage(l, 'minor')], ['/guide/how/', (l) => guideExtraPage(l, 'how')],
   ...ARTICLE_SLUGS.map((slug) => [`/guide/${slug}/`, (l) => articlePage(l, slug)]),
   ['/faq/', faqPage],
-  ['/about/', aboutPage], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
+  ['/about/', aboutPage], ['/contact/', (l) => rawPage(l, 'contact')], ['/privacy/', privacyPage], ['/terms/', (l) => rawPage(l, 'terms')],
 ];
 for (const lang of GEN) {
   for (const [page, fn] of PAGES) {
@@ -467,7 +468,7 @@ for (const lang of GEN) {
   }
 }
 // sitemap (hreflang 대체 주소 포함). 공유 랜딩(/s/…)은 noindex 라 넣지 않는다.
-const BOOSTED = /^\/(guide|foxes|about|faq)\//;   // 보강한 페이지(ko/en)의 lastmod 는 새 날짜
+const BOOSTED = /^\/(guide|foxes|about|faq|contact)\//;   // 보강한 페이지(ko/en)의 lastmod 는 새 날짜
 const urlset = PAGES.flatMap(([page]) => GEN.filter((lang) => langsFor(page).includes(lang)).map((lang) => {
   const lastmod = EXTRA[lang] && BOOSTED.test(page) ? LASTMOD_NEW : LASTMOD;
   const alts = langsFor(page).flatMap((l) => LANGS[l].hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${pathFor(l, page)}"/>`));

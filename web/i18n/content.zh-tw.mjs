@@ -101,7 +101,7 @@ export default {
   intro: `狐仙 Hoa 會把你手相的特質對照傳統手相規則，從十二種狐狸類型中，挑出最接近你的那一隻。下面的圖鑑收集了每隻狐狸的氣、性格，以及在傳統故事裡被認為很合的組合。App 裡的朋友速配度是另外計算、純屬娛樂的結果，圖鑑裡的速配則是老手相流傳下來的氣的故事。`,
  },
  labels: {
-  home: `狐仙 Hoa`, guide: `手相小故事`, foxes: `狐狸圖鑑`, about: `關於`, privacy: `隱私權說明`, terms: `使用條款`,
+  home: `狐仙 Hoa`, guide: `手相小故事`, foxes: `狐狸圖鑑`, about: `關於`, contact: `聯絡我們`, privacy: `隱私權說明`, terms: `使用條款`,
   cta_read: `來看我的手相 ✨`, cta_fox: `去找我的狐狸 🦊`, cta_about: `來看手相 ✨`, back_guide: `← 手相小故事`, back_foxes: `← 狐狸圖鑑`,
   fox_h_what: `這是怎樣的狐狸`, fox_h_traits: `氣的特質`, fox_h_compat: `速配的狐狸`, fox_h_others: `也來認識其他狐狸`,
   fox_compat_intro: `下面是傳統手相裡關於氣的故事，是流傳下來「同樣特質互相呼應，或能彼此補足不足」的組合。這不是量手相得出的分數，請只當作輕鬆的參考。`,
@@ -146,6 +146,7 @@ export default {
    traits: [`讓身邊的人感到自在的體貼與耐心`, `面對衝突不靠音量，而是找出路`, `不急不躁、守著節奏的穩定感`, `連小小的不舒服都察覺，並先照顧好`, `別只看別人的心，也讓自己的雲休息一下`],
    compat: [[`rock`, `溫柔的體貼遇上堅實的毅力，據說一個人包覆著心，一個人成為依靠的支柱。`], [`wave`, `平和的雲朵手與溫柔的波浪手，被視為不必著急、也能彼此照顧的溫暖關係。`]] },
  },
+ contact: { title: `聯絡我們 · 狐仙 Hoa 的手相占卜`, desc: `狐仙 Hoa 手相占卜服務聯絡資訊。`, article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 聯絡我們</p><h1>聯絡我們</h1><p>請參閱韓文版<a class="link" href="/contact/">聯絡頁</a>。</p>` },
  about: { title: `關於 · 狐仙 Hoa 的手相占卜`, desc: `認識白色九尾狐狸狐仙 Hoa 的手相占卜。營運單位為 mbox solutions，聯絡信箱 dbwnstjr@mbox.solutions。`,
   article: `<p class="crumb"><a href="/">狐仙 Hoa</a> · 關於</p>
     <h1>認識狐仙 Hoa</h1>

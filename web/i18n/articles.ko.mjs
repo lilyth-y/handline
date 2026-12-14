@@ -1,6 +1,8 @@
 // 한국어 심층 손금 가이드 12편 (/guide/<slug>/). 생성기(tools/gen_i18n.mjs)의 articlePage 가 렌더링한다.
 // 원칙: 앱이 실제로 재는 것(4대 기본선의 길이·휘어짐·끊김·가지·선명도·굵기·시작 위치)과 전통 수상학 이야기를 구분한다.
 // 의료·수명·결혼 횟수 같은 단정은 하지 않는다. 3D 관련 내용은 넣지 않는다.
+import batch2 from './guides-batch2.ko.mjs';
+
 const ul = (items) => `<ul class="trait-list">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const ol = (items) => `<ol class="step-list">${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 const NOTE_TRAD = '호아 도사 AI 앱은 4대 기본선(생명선·두뇌선·감정선·운명선)을 중심으로 분석하며, 이 글은 전통 수상학 참고 가이드입니다. 이 글에서 다루는 일부 요소는 앱이 측정하지 않습니다.';
@@ -18,15 +20,15 @@ export default {
   note_h: '읽기 전에',
  },
  index: {
-  title: '손금 이야기 — 기본선부터 막쥔손금·M자 손금·손바닥 언덕까지 · 호아 도사',
+  title: '손금 이야기: 기본선부터 막쥔손금·M자 손금·손바닥 언덕까지 · 호아 도사',
   desc: '생명선·두뇌선·감정선·운명선 기본 해설과 세부 패턴, 막쥔손금·M자 손금 같은 특수 손금, 손바닥 언덕과 손 모양, 손금 사진 찍는 법과 동서양 손금 차이까지 주제별로 정리한 손금 가이드 모음입니다.',
-  intro: '호아 도사의 손금 풀이는 손바닥 사진 한 장으로 생명선·두뇌선·감정선·운명선을 찾아, 전통 손금 이야기에 대어 보는 서비스입니다. 사진은 휴대폰 안에서만 분석되고 서버로 보내지지 않아요. 이 페이지에는 4대 기본선의 기초부터 세부 패턴, 막쥔손금과 M자 손금 같은 특수 손금, 손바닥 언덕과 손 모양, 사진 잘 찍는 법과 둘이 함께 보는 법까지 손금 글 열아홉 편을 주제별로 모았습니다. 앱이 실제로 재는 것(4대 기본선)과 전통 수상학 참고 이야기는 글마다 구분해 적었어요.',
+  intro: '호아 도사의 손금 풀이는 손바닥 사진 한 장으로 생명선·두뇌선·감정선·운명선을 찾아, 전통 손금 이야기에 대어 보는 서비스입니다. 사진은 휴대폰 안에서만 분석되고 서버로 보내지지 않아요. 이 페이지에는 4대 기본선의 기초부터 세부 패턴, 막쥔손금과 M자 손금, 태양선·결혼선 같은 보조선 심화, 손바닥 언덕과 손 모양, 입문·오해·FAQ, 사진 잘 찍는 법까지 손금 글 스물아홉 편을 주제별로 모았습니다. 앱이 실제로 재는 것(4대 기본선)과 전통 수상학 참고 이야기는 글마다 구분해 적었어요.',
   h_cats: '주제별로 찾아보기',
   cats: [
    ['lines', '📏 기본선 심화', '생명선·두뇌선·감정선·운명선을 기본부터 세부 패턴까지 차근차근 읽어요.', ['life', 'head', 'heart', 'fate', 'life-line-patterns', 'head-line-career', 'heart-line-love', 'fate-line-changes']],
-   ['special', '✨ 특수 손금', '막쥔손금, M자 손금, 태양선·결혼선처럼 눈에 띄는 손금과 흔한 오해를 다뤄요.', ['simian-line', 'm-line', 'minor']],
+   ['special', '✨ 특수·보조 손금', '막쥔손금, M자 손금, 태양선·결혼선·재물선·팔찌선·금성대·직관선·자녀선 심화와 보조선 오해.', ['simian-line', 'm-line', 'minor', 'sun-line', 'marriage-line', 'mercury-line', 'bracelet-lines', 'girdle-of-venus', 'intuition-line', 'children-line']],
    ['shape', '🖐️ 손 모양·언덕', '선 바깥의 이야기: 손바닥 언덕, 손 모양 4유형, 손금이 변하는 방식.', ['mounts', 'hand-shapes', 'palm-changes']],
-   ['use', '🧭 활용·원리', '사진 잘 찍는 법, 둘이 함께 보는 법, 동서양 해석 차이, 호아 도사의 분석 원리.', ['hands', 'photo-checklist', 'compatibility', 'east-vs-west', 'how']],
+   ['use', '🧭 활용·원리', '입문·오해·FAQ, 사진 잘 찍는 법, 둘이 함께 보는 법, 동서양 차이, 호아 도사 분석 원리.', ['beginner-guide', 'palm-myths', 'palm-faq', 'hands', 'photo-checklist', 'compatibility', 'east-vs-west', 'how']],
   ],
  },
  articles: {
@@ -999,5 +1001,6 @@ export default {
    ],
    related: ['palm-changes', 'life-line-patterns', 'm-line', 'compatibility'],
   },
+  ...batch2,
  },
 };

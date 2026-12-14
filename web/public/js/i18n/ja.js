@@ -67,6 +67,7 @@ export default {
   "nav.guide": "手相のはなし",
   "nav.foxes": "きつね図鑑",
   "nav.about": "このサイトについて",
+  "nav.contact": "お問い合わせ",
   "nav.privacy": "プライバシー",
   "nav.terms": "利用規約",
   "nav.foxes_short": "図鑑",
