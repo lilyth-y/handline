@@ -148,13 +148,13 @@ export default {
    traits: [`Consideration and patience that put those around at ease`, `Looks for a way rather than raising a voice in conflict`, `Steadiness that keeps its rhythm without hurrying`, `Notices small discomforts and tends to them first`, `Do not only watch others' hearts; let your own cloud rest too`],
    compat: [[`rock`, `When gentle consideration meets sturdy grit, one wraps around the heart and the other becomes the pillar, so it was said.`], [`wave`, `The Cloud Fox and The Wave Fox were seen as a warm pair who look after each other without hurrying.`]] },
  },
- contact: { title: `Contact | Hoa the Fox Sage's Palm Reading`, desc: `Contact mbox solutions about Hoa the Fox Sage's Palm Reading. Email sonny@mbox.solutions.`,
+ contact: { title: `Contact | Hoa the Fox Sage's Palm Reading`, desc: `Contact mbox solutions about Hoa the Fox Sage's Palm Reading. Email dbwnstjr@mbox.solutions.`,
   article: `<p class="crumb"><a href="/">Hoa the Fox Sage</a> | Contact</p>
     <h1>Contact</h1>
     <p class="bubble">If you have a question, a short email is enough.</p>
     <h2>Email</h2>
     <p>For service issues, guide corrections, ads or privacy questions, write to:</p>
-    <p><a class="link" href="mailto:sonny@mbox.solutions">sonny@mbox.solutions</a></p>
+    <p><a class="link" href="mailto:dbwnstjr@mbox.solutions">dbwnstjr@mbox.solutions</a></p>
     <h2>Helpful details</h2>
     <ul class="trait-list">
       <li>Topic (bug report, guide feedback, partnership, privacy)</li>
