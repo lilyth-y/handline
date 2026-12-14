@@ -34,7 +34,7 @@ export const GUIDE_ARTICLES = [
 export const PAGE_LANGS = {
   '/faq/': ['ko', 'en'],
   '/contact/': ['ko', 'en', 'ja', 'zh-tw'],
-  '/refund/': ['ko', 'en', 'ja', 'zh-tw'],
+  '/refund/': ['ko'],
   '/guide/hands/': ['ko', 'en'],
   '/guide/minor/': ['ko', 'en'],
   '/guide/how/': ['ko', 'en'],

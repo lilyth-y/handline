@@ -198,25 +198,5 @@ export default {
     <p>Google AdSense ads may be shown. Ads are served by their providers and may use cookies or advertising identifiers under their own policies. Transactions with any advertiser are subject to that advertiser's terms.</p>
     <h2>Contact</h2>
     <p>For questions about these terms or the service, please write to <a class="link" href="mailto:dbwnstjr@mbox.solutions">dbwnstjr@mbox.solutions</a>. The privacy notice is on <a class="link" href="/privacy/">this page</a>.</p>` },
- refund: { title: `Refund policy | Hoa the Fox Sage`, desc: `Refund policy for paid in-depth palm reading digital content on Hoa the Fox Sage: e-commerce withdrawal limits and refunds for technical failures.`,
-  article: `<p class="crumb"><a href="/">Hoa the Fox Sage</a> | Refund policy</p>
-    <h1>Refund policy</h1>
-    <p class="fine">Effective when paid checkout opens and mail-order seller registration is complete | Seller: mbox solutions Co., Ltd.</p>
-    <h2>What this covers</h2>
-    <p>This policy applies to <b>in-depth palm reading</b> and other digital content you buy on hoadosa.com. Payments are processed through Toss Payments; we do not store your card or wallet credentials.</p>
-    <h2>Withdrawal limits (digital content)</h2>
-    <p>Under applicable Korean e-commerce rules, <b>you may not be able to cancel for a change of mind after the content has started to be supplied.</b> We explain this before payment and you agree via checkbox; after payment, the in-depth reading opens through a link right away.</p>
-    <h2>Full refund or re-delivery</h2>
-    <ul class="trait-list">
-      <li>Payment succeeded but you could <b>not open the in-depth reading</b> because of a technical failure on our side</li>
-      <li>Duplicate charge, mistaken charge, or payment approval error confirmed</li>
-      <li>We failed to deliver the content we promised due to our fault</li>
-    </ul>
-    <p>After we confirm, we refund through Toss Payments or provide the same content again.</p>
-    <h2>When a refund may not apply</h2>
-    <p>Change of mind after you have already opened the in-depth page normally, or trouble viewing caused by your device, network or browser (when our servers are not at fault), may be excluded.</p>
-    <h2>How to request</h2>
-    <p>Email <a class="link" href="mailto:sonny@mbox.solutions">sonny@mbox.solutions</a> with payment time, order ID and payment method. We aim to reply within three business days.</p>
-    <p>See also: <a class="link" href="/terms/">Terms of Use</a> · <a class="link" href="/privacy/">Privacy notice</a></p>` },
  privacy: { desc: `How Hoa the Fox Sage's Palm Reading handles palm photos, anonymous measurements, visit statistics and ads.` },
 };

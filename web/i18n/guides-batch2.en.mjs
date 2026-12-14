@@ -1,6 +1,7 @@
 // English counterparts for guides-batch2.ko.mjs (structure must match for i18n tests).
 const ul = (items) => `<ul class="trait-list">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const ol = (items) => `<ol class="step-list">${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
+const BATCH_DATE = '2026-12-14';
 const NOTE_TRAD = 'The Hoa the Fox Sage app focuses on the four major lines. This article covers traditional palmistry references; sun, marriage and bracelet lines are not measured separately.';
 const DISC = 'This is entertainment and self-reflection, not medical, legal or financial advice.';
 
@@ -50,18 +51,30 @@ export default {
   related: ['life', 'hands', 'how', 'palm-myths'],
  },
  'sun-line': {
+  date: BATCH_DATE,
+  dateModified: BATCH_DATE,
   emo: '☀️', card: 'Sun (Apollo) line', small: 'Place · length · absent line',
   crumb: 'Sun line',
   title: 'Sun line (Apollo line) in traditional palmistry · Hoa the Fox Sage',
-  desc: 'How to find the sun line under the ring finger, and what length, branches and absence mean as symbolism, not fame guarantees.',
+  desc: 'Find the vertical Apollo line rising from under the ring finger, tell it apart from fate line and horizontal creases, and read length and branches as symbolism.',
   h1: '☀️ Reading the sun line',
-  bubble: 'Some palms carry a bright horizontal track under the ring finger.',
-  lead: 'The sun or Apollo line often starts under the ring finger and crosses the palm. Tradition links it to creativity, expression and satisfaction in work, not automatic wealth. Hoa does not measure this line; use this article when inspecting your palm by eye.',
-  note: NOTE_TRAD,
+  bubble: 'Some palms carry a fine vertical track under the ring finger, not a line across the palm.',
+  lead: 'The sun or Apollo line usually starts on the mount under the ring finger and runs upward toward that finger. It is not the head or heart line crossing the palm. Tradition links it to creativity, expression and satisfaction in work, not automatic wealth. Hoa does not measure this line; use this article when inspecting your palm by eye.',
+  note: 'Start with the <a class="link" href="/guide/minor/">minor lines overview</a>, then use this page for sun line placement and myths.',
+  fine: 'If the sun line is faint, read expression through head and heart line stories too.',
   sections: [
    ['find', 'How to find it', [
-    'Look under the ring finger mount for a fine horizontal crease. It may run parallel to the fate line or mirror the heart line’s height.',
-    'It is usually fainter than the major lines. Side lighting helps.',
+    'Spread the palm and look at the padded area under the ring finger. A faint vertical crease climbing toward the finger is the classic sun line. The fate line often rises centrally from the wrist; the sun line sits to its ring-finger side.',
+    'Do not confuse horizontal wrinkles with the head or heart lines. Direction and start point matter. Side lighting helps faint lines.',
+   ]],
+   ['tell', 'Tell similar lines apart', [
+    ul([
+     '<b>Fate line</b>: vertical toward the middle finger, often more central.',
+     '<b>Marriage lines</b>: short horizontals on the little-finger edge. See the <a class="link" href="/guide/marriage-line/">marriage line guide</a>.',
+     '<b>Head and heart lines</b>: bold horizontals across the upper palm.',
+     '<b>Health line</b>: diagonal toward the little finger, not a sun line.',
+    ]),
+    'Tilt the hand slightly so a shadow is not faking a crease in one photo.',
    ]],
    ['read', 'Length, depth, branches', [
     ul([
@@ -351,41 +364,57 @@ export default {
   related: ['hands', 'how', 'palm-myths', 'photo-checklist'],
  },
  'children-line': {
+  date: BATCH_DATE,
+  dateModified: BATCH_DATE,
   emo: '🌱', card: 'Children (vertical) lines', small: 'Place · care metaphor',
   crumb: 'Children lines',
   title: 'Vertical “children” lines inside the life line · Hoa the Fox Sage',
-  desc: 'Fine verticals near the thumb: nurturing energy, not a child counter.',
+  desc: 'Fine verticals between thumb and life line: traditional nurturing symbolism without counting children or predicting fertility.',
   h1: '🌱 Children lines',
   bubble: 'Small verticals are not a census.',
-  lead: 'Short vertical marks inside the life line were once tied to offspring. Modern ethics reject counting children or predicting fertility. Read them as care for projects, pets, students or art.',
-  note: NOTE_TRAD,
+  lead: 'Vertical creases between the thumb and the life line were once read as offspring or dependents. Ethical practice today rejects counting children or predicting fertility. Read them as metaphors for what you nurture: projects, pets, students or art. Medical and family planning questions belong with clinicians.',
+  note: 'See the <a class="link" href="/guide/minor/">minor lines overview</a> first; this page covers placement, confusion and ethics only. Hoa does not measure these lines.',
+  fine: 'Worries about family or health should go to a clinician, not creases.',
   sections: [
-   ['find', 'Finding them', [
-    'Scan between thumb and life line in strong light. Many fine lines mimic “children” marks.',
+   ['zone', 'Which zone', [
+    'Spread the thumb and look inside the life line toward the palm centre for faint verticals parallel to the life line, not short horizontals on the little-finger edge.',
+    'Thin skin and heavy hand use add fine lines. Use side light and the <a class="link" href="/guide/photo-checklist/">photo checklist</a> instead of counting marks in one photo.',
    ]],
-   ['read', 'Broad reading', [
+   ['tell', 'Tell similar marks apart', [
     ul([
-     '<b>Clear vertical</b>: steady nurturing energy.',
+     '<b>Life line branches</b>: split from the life line and follow its curve.',
+     '<b>Health line</b>: diagonal toward the little finger. See <a class="link" href="/guide/minor/">minor lines</a>.',
+     '<b>Girdle of Venus</b>: arcs, not verticals. See <a class="link" href="/guide/girdle-of-venus/">girdle guide</a>.',
+     '<b>Fate line</b>: stronger vertical toward the middle finger from the wrist.',
+    ]),
+    'Compare both hands; marks on one hand alone may reflect recent habits.',
+   ]],
+   ['read', 'Symbolic reading', [
+    ul([
+     '<b>One clear vertical</b>: steady care for one long-term focus.',
      '<b>Many faint lines</b>: many interests, not a number.',
-     '<b>Forked tip</b>: split attention season.',
-     '<b>None visible</b>: common and fine.',
+     '<b>Forked tip</b>: split attention season, not bad luck.',
+     '<b>Curving toward heart line</b>: care tied to relationships.',
+     '<b>None visible</b>: very common.',
     ]),
+    'Pair with <a class="link" href="/guide/mounts/">mounts</a> for colour, not prediction.',
    ]],
-   ['myths', 'Myths', [
+   ['myths', 'Common myths', [
     ul([
-     '<b>Count = kids</b>: unreliable.',
-     '<b>None = infertility</b>: no medical meaning.',
+     '<b>Count = children</b>: not a reliable rule.',
+     '<b>Length and lifespan</b>: unrelated to the life line length myth.',
+     '<b>None = infertility</b>: no medical meaning; never say this to others.',
+     '<b>Depth and gender</b>: folklore without basis.',
     ]),
+    'More myths: <a class="link" href="/guide/palm-myths/">myth roundup</a>.',
    ]],
-   ['care', 'Ethics', [
-    'Family planning belongs with clinicians, not creases.',
+   ['nurture', 'Nurture metaphors', [
+    'Extend the symbol to language study, gardens, long projects or communities you maintain. Marriage lines speak to short horizontals; children lines speak to what you watch grow over time. See <a class="link" href="/guide/marriage-line/">marriage lines</a> without turning either into a scoreboard.',
    ]],
-   ['wide', 'Wider meaning', [
-    'Modern readers extend children lines to projects, pets, students or art you nurture. Many lines mean many focuses, not a census.',
-    'A full Venus mount plus inner verticals can symbolize ease with caregiving energy; absence does not mean you cannot care.',
-    'Hoa does not measure these lines. Health and family questions belong with clinicians. Your palm is only one mirror among many ways you show care.',
+   ['app', 'With the Hoa app', [
+    'The app measures four major lines only. Missing children lines does not invalidate your reading. Friend match and fox type are entertainment, not family advice.',
    ]],
   ],
-  related: ['life', 'life-line-patterns', 'mounts', 'marriage-line'],
+  related: ['life', 'minor', 'mounts', 'marriage-line'],
  },
 };
