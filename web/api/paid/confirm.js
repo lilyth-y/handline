@@ -1,10 +1,24 @@
 import { confirmPaidOrder } from '../_lib/confirm-order.mjs';
 import { paidPaymentsReady } from '../_lib/payments-ready.mjs';
+import { updateOrderIfStatusIn } from '../_lib/supabase.mjs';
 
 function json(res, code, body) {
   res.statusCode = code;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(body));
+}
+
+const NO_FAILED_MARK_CODES = new Set([
+  'order_not_found',
+  'order_cancelled',
+  'amount_mismatch',
+]);
+
+async function markOrderFailedIfRetryable(orderId, e) {
+  if (e?.code && NO_FAILED_MARK_CODES.has(e.code)) return;
+  try {
+    await updateOrderIfStatusIn(String(orderId), { status: 'failed' }, ['pending', 'failed']);
+  } catch { /* ignore */ }
 }
 
 export default async function handler(req, res) {
@@ -35,18 +49,18 @@ export default async function handler(req, res) {
     if (e.code === 'amount_mismatch') {
       return json(res, 400, { error: e.code, expected: e.expected, got: e.got });
     }
+    if (e.code === 'order_cancelled') {
+      return json(res, 400, { error: e.code, message: e.message });
+    }
+    if (e.code === 'order_not_found') {
+      return json(res, 404, { error: e.code, message: e.message });
+    }
     const orderIdStr = String(orderId);
     if (e.code && e.status && e.status < 500) {
-      try {
-        const { updateOrder } = await import('../_lib/supabase.mjs');
-        await updateOrder(orderIdStr, { status: 'failed' });
-      } catch { /* ignore */ }
+      await markOrderFailedIfRetryable(orderIdStr, e);
       return json(res, e.status, { error: e.code, message: e.message });
     }
-    try {
-      const { updateOrder } = await import('../_lib/supabase.mjs');
-      await updateOrder(orderIdStr, { status: 'failed' });
-    } catch { /* ignore */ }
+    await markOrderFailedIfRetryable(orderIdStr, e);
     json(res, 502, {
       error: 'confirm_failed',
       message: e.message,

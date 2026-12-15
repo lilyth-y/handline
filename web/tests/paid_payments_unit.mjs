@@ -25,6 +25,11 @@ assert(createOrder.includes('play_app_checkout_blocked'), 'play app block');
 
 const confirm = fs.readFileSync(path.join(root, 'api/paid/confirm.js'), 'utf8');
 assert(confirm.includes('confirmPaidOrder'), 'shared confirm helper');
+assert(confirm.includes('updateOrderIfStatusIn'), 'failed only when pending/failed');
+assert(confirm.includes('order_cancelled'), 'cancelled orders not clobbered');
+
+const confirmOrder = fs.readFileSync(path.join(root, 'api/_lib/confirm-order.mjs'), 'utf8');
+assert(confirmOrder.includes('ALREADY_PROCESSED_PAYMENT'), 'duplicate Toss confirm recovery');
 
 const paidJs = fs.readFileSync(path.join(root, 'public/js/paid-reading.js'), 'utf8');
 assert(paidJs.includes('paid-digital-consent'), 'consent checkbox');
