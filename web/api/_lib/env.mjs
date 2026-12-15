@@ -14,8 +14,8 @@ export function showBusinessInfo() {
 
 /** @deprecated Prefer product-catalog getProduct('detailed_reading') */
 export function paidAmountKrw() {
-  const n = Number(process.env.PAID_READING_AMOUNT_KRW || 3900);
-  return Number.isFinite(n) && n > 0 ? Math.round(n) : 3900;
+  const n = Number(process.env.PAID_READING_AMOUNT_KRW || 2900);
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 2900;
 }
 
 export function paidRefundSecret() {

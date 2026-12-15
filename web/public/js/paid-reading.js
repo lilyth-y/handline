@@ -49,7 +49,7 @@ export async function mountPaidUpsell(state) {
 
   const res = state.result.res;
   const feat = state.result.feat;
-  const amount = cfg.paidAmountKrw || 3900;
+  const amount = cfg.paidAmountKrw || 2900;
   const productId = cfg.productId || 'detailed_reading';
   const fox = `${TYPE_EMOJI[res.type.id] || '🦊'} ${res.type.name || ''}`.trim();
 

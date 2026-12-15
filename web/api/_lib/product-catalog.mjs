@@ -31,7 +31,7 @@ const CATALOG_DEF = {
   detailed_reading: {
     id: 'detailed_reading',
     orderName: '호아 도사 상세 손금 풀이',
-    defaultAmountKrw: 3900,
+    defaultAmountKrw: 2900,
     enabled: true,
     delivers: 'detailed_reading',
   },
