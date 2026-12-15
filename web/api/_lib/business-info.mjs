@@ -1,10 +1,10 @@
-// 전자상거래법 사업자 정보 (통신판매업 신고번호는 신고 완료 후 값만 교체).
+// 전자상거래법 사업자 정보
 export const BUSINESS_INFO = {
   companyName: '엠박스 주식회사',
   representative: '손영민',
   businessRegistrationNumber: '475-88-03683',
-  /** @type {string} 통신판매업 신고번호 — 신고 완료 후 교체 */
-  mailOrderReportNumber: '[신고번호]',
+  /** 통신판매업 신고번호 — 신고일 2026-12-08, 오산시청 */
+  mailOrderReportNumber: '2026-경기오산-1107',
   address: '경기도 오산시 한신대길 137 창업보육센터 2층 9210호',
   phone: '010-3740-2143',
   email: 'sonny@mbox.solutions',
